@@ -65,6 +65,8 @@ jobs:
           fi
       - name: Real Mihomo and AdGuard tests
         run: python scripts/smoke_engines.py --candidate dist
+      - name: Compare fixed upstream snapshots
+        run: python scripts/compare_sources.py --candidate dist --output .reports/source-comparison.json
       - name: Seal candidate
         env:
           STABLE_BASELINE_COMMIT: ${{ steps.baseline.outputs.commit }}
@@ -78,6 +80,13 @@ jobs:
         with:
           name: candidate
           path: dist/
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-comparison
+          path: .reports/source-comparison.json
           retention-days: 7
           if-no-files-found: warn
 

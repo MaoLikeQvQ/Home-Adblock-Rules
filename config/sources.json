@@ -7,8 +7,11 @@
       "homepage": "https://github.com/TG-Twilight/AWAvenue-Ads-Rule",
       "license": "GPL-3.0",
       "format": "classical",
-      "targets": ["clash"],
-      "min_rules": 500
+      "targets": [
+        "clash"
+      ],
+      "min_rules": 500,
+      "block_policy": "all"
     },
     {
       "id": "awa-dns",
@@ -17,8 +20,11 @@
       "homepage": "https://github.com/TG-Twilight/AWAvenue-Ads-Rule",
       "license": "GPL-3.0",
       "format": "adguard",
-      "targets": ["adguard"],
-      "min_rules": 500
+      "targets": [
+        "adguard"
+      ],
+      "min_rules": 500,
+      "block_policy": "all"
     },
     {
       "id": "heidai-dns",
@@ -27,8 +33,12 @@
       "homepage": "https://github.com/217heidai/adblockfilters",
       "license": "GPL-3.0",
       "format": "adguard",
-      "targets": ["clash", "adguard"],
-      "min_rules": 10000
+      "targets": [
+        "clash",
+        "adguard"
+      ],
+      "min_rules": 10000,
+      "block_policy": "reviewed"
     },
     {
       "id": "home-dns",
@@ -37,8 +47,12 @@
       "homepage": "https://github.com/abclq/home-dns-adblock",
       "license": "MIT",
       "format": "adguard",
-      "targets": ["clash", "adguard"],
-      "min_rules": 500
+      "targets": [
+        "clash",
+        "adguard"
+      ],
+      "min_rules": 500,
+      "block_policy": "all"
     }
   ]
 }

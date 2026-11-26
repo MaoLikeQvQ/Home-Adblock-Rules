@@ -177,7 +177,7 @@ def providers_ready(providers, counts):
     return providers['home-adblock'].get('ruleCount') == counts['clash_block']
 
 
-def check_mihomo(binary, candidate, cases, directory, http_port):
+def check_mihomo(binary, candidate, cases, directory, http_port, *, strict=True):
     api, proxy = free_port(), free_port()
     base = f'http://127.0.0.1:{http_port}'
     host_addresses = {}
@@ -220,24 +220,28 @@ rules:
                     response.read()
             except OSError:
                 pass
-            expected = ('using REJECT',) if case['expected'] == 'block' else (
-                'match Match using DIRECT', 'dial DIRECT (match Match/)')
             deadline = time.monotonic() + 3
             matched = None
+            actual = None
             while time.monotonic() < deadline:
                 for line in (directory / 'runtime.log').read_text().splitlines():
-                    if f"--> {case['host']}:{http_port}" in line and any(item in line for item in expected):
-                        matched = line
+                    if f"--> {case['host']}:{http_port}" not in line:
+                        continue
+                    if 'using REJECT' in line:
+                        matched, actual = line, 'block'
+                    elif 'match Match using DIRECT' in line or 'dial DIRECT (match Match/)' in line:
+                        matched, actual = line, 'pass'
                 if matched:
                     break
                 time.sleep(.05)
-            if not matched:
+            if not matched or (strict and actual != case['expected']):
                 raise ValueError('Mihomo mismatch: ' + case['id'])
-            results.append({'id': case['id'], 'status': 'passed', 'expected': case['expected']})
+            results.append({'id': case['id'], 'status': 'passed' if actual == case['expected'] else 'mismatch',
+                            'expected': case['expected'], 'actual': actual})
     return results
 
 
-def check_adguard(binary, candidate, cases, directory, http_port, upstream):
+def check_adguard(binary, candidate, cases, directory, http_port, upstream, *, strict=True):
     web, dns = free_port(), free_port()
     config = f'''http:
   address: 127.0.0.1:{web}
@@ -289,7 +293,7 @@ schema_version: 35
                 kind = 1 if kind_name == 'A' else 28
                 check = get_json(f"http://127.0.0.1:{web}/control/filtering/check_host?name={case['host']}&qtype={kind_name}")
                 blocked = check['reason'].startswith('Filtered')
-                if blocked != (case['expected'] == 'block'):
+                if strict and blocked != (case['expected'] == 'block'):
                     raise ValueError('AdGuard match mismatch: ' + case['id'] + ' ' + str(check))
                 try:
                     address = dns_query(dns, case['host'], kind)
@@ -299,8 +303,10 @@ schema_version: 35
                     socket.AF_INET if kind == 1 else socket.AF_INET6, '192.0.2.123' if kind == 1 else '2001:db8::123')
                 if address != expected:
                     raise ValueError('AdGuard DNS answer mismatch: ' + case['id'])
-                results.append({'id': case['id'], 'query_type': kind_name, 'status': 'passed',
-                                'reason': check['reason'], 'expected': case['expected']})
+                actual = 'block' if blocked else 'pass'
+                results.append({'id': case['id'], 'query_type': kind_name,
+                                'status': 'passed' if actual == case['expected'] else 'mismatch',
+                                'reason': check['reason'], 'expected': case['expected'], 'actual': actual})
     return results
 
 

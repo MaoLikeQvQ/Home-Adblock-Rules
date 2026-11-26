@@ -152,6 +152,31 @@ class ReleaseTests(unittest.TestCase):
         self.assertTrue(any(f['id'].startswith('allow-change-') for f in result['findings']))
         self.assertTrue(any(f['id'].startswith('volume-') for f in result['findings']))
 
+    def test_admission_policy_and_final_coverage_changes_require_review(self):
+        import test_build
+        config = self.fixture()
+        baseline = self.root / 'baseline'
+        shutil.copytree(self.output, baseline)
+        test_build.BuildTests.reviewed_source(self, [])
+        self.generate()
+        result = validate(self.output, baseline, config)
+        ids = {item['id'] for item in result['findings']}
+        self.assertIn('source-policy-test', ids)
+        self.assertIn('output-volume-clash_block', ids)
+        self.assertIn('output-volume-adguard_block', ids)
+
+    def test_exact_or_child_replaced_by_parent_is_still_reviewed(self):
+        config = self.fixture()
+        self.source.write_text('|ads.example.com^\n||other.example.net^\n')
+        self.generate()
+        baseline = self.root / 'baseline'
+        shutil.copytree(self.output, baseline)
+        self.source.write_text('||example.com^\n||other.example.net^\n')
+        self.generate()
+        result = validate(self.output, baseline, config)
+        scopes = {finding['rule'] for finding in result['findings'] if finding['id'].startswith('scope-')}
+        self.assertIn('||example.com^', scopes)
+
     def test_stale_validation_and_engine_config_cannot_be_resealed_as_valid(self):
         self.fixture()
         validation_path = self.output / 'validation.json'

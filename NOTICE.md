@@ -5,7 +5,7 @@
 | 项目 | 用途 | 许可及原文 |
 | --- | --- | --- |
 | [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) | Clash Classical 与 AdGuard DNS 两种原生规则 | [GPLv3](licenses/AWAvenue-LICENSE) |
-| [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) | AdBlock DNS 规则及放行规则 | [GPLv3](licenses/217heidai-LICENSE) |
+| [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) | AdBlock DNS 候选拦截规则与原生放行；按配置选择收录 | [GPLv3](licenses/217heidai-LICENSE) |
 | [abclq/home-dns-adblock](https://github.com/abclq/home-dns-adblock) | 精确规则与上游合并后的完整 AdGuard DNS 订阅；同时转换成 Clash 域名后缀规则 | [MIT，Copyright (c) 2026 abclq](licenses/home-dns-adblock-LICENSE) |
 
 生成文件为以上规则的合并、规范化、去重及格式转换版本，加入可选本地规则与白名单，并非上游官方发布。规则文件头保留来源与许可链接；`sources/` 随订阅发布构建时的原始规则快照、原许可、配置及生成脚本；`report.json` 记录每个输入的 SHA-256 与规则数量。上游可能进一步汇集其他作者规则，完整贡献与来源以各上游仓库、原始规则头及其许可声明为准。

@@ -6,7 +6,8 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `config/sources.json` | 上游地址、原生格式、目标格式及最低条数 |
+| `config/sources.json` | 上游地址、原生格式、目标格式、最低条数及 block_policy |
+| `config/reviewed-rules.json` | 补充来源的逐条收录依据 |
 | `config/blocklist.txt` | 本地 Classical 拦截规则 |
 | `config/allowlist.txt` | 明确放行的 DOMAIN 或 DOMAIN-SUFFIX |
 | `config/protection.json` | 全来源合并后的统一保护 |
@@ -14,6 +15,14 @@
 | `tests/scenarios.json` | 内核匹配场景 |
 
 本地精确域名和后缀规则分别转换为 AdGuard 的 `|domain^` 和 `||domain^`；本地 IP 和关键字规则只进入 Mihomo。上游使用各自原生格式，未知语法停止构建。放行与保护的边界见 [保护策略](protection.md)。
+
+## 收录策略
+
+`block_policy: all` 将来源作为基础规则合并；`reviewed` 只选入审核清单中逐字一致的原生拦截条目。两种策略都保留上游原生放行例外，均须通过解析、最低条数和骤减检查。待筛选来源仍保存完整快照和原文索引，未收录不表示被判定无效。
+
+当前秋风和 Home DNS 为基础来源，217heidai 为待筛选来源。补充规则使用 `config/reviewed-rules.json`，格式为 schema_version 1 和 rules 数组；每条必须包含 source_id、rule、app、reason、evidence、reviewed_on。rule 使用来源原生格式，日期为 ISO 日期；evidence 记录可复核且脱敏的依据，不填虚构的测试结果。
+
+审核记录不能扩大原规则的匹配范围；记录指向未知来源、依据为空或规则已从上游消失时停止构建，保留旧产物。暂不收录的条目不会删除原始来源归属。全量改为审核收录以及输出的大幅删减都进入发布审核，不能当成普通去重。
 
 ## 构建与验证
 
@@ -35,6 +44,16 @@ python3 scripts/validate.py --candidate work/candidate --seal --baseline-commit 
 ```
 
 将 `STABLE_FULL_SHA` 换成实际基准提交。validate 返回 2 表示待审核，内核工具返回 3 表示环境未配置，1 表示失败。内核测试在临时目录和回环网络运行，不修改系统 DNS。修改规则、配置或源码后重新生成并验证，不复用旧报告。
+
+## 同场景对比
+
+```bash
+python3 scripts/compare_sources.py --candidate work/candidate --output work/comparison.json
+```
+
+工具使用候选中的固定来源快照、配置及场景，分别运行本项目、Home DNS 和 217heidai。AdGuard 对照组直接加载原始 DNS 文件，不应用本项目保护；Mihomo 对照组由相同 DNS 文件保留语义转换，**不是上游官方 Clash 文件**。上游与本项目预期不同会记录为 mismatch，不据此认定上游错误；启动、哈希或环境失败会停止对比。
+
+候选工作流自动执行对比，结果保存为独立的 source-comparison Actions 附件。结果写在候选目录外，不作为发布验收或真实 App 效果证明。场景集有选择偏差，不能用有限域名的匹配率排名所有规则集。真实 App 抓取、放行对照和性能对比需另采证据。
 
 ## 发布
 
@@ -68,7 +87,8 @@ python3 scripts/promote.py rollback --release-commit PRIOR_RELEASE_SHA --reason 
 main 只保留源码、配置、测试、必要文档和正式审核记录。candidate/dist 保存生成规则及随版证据：
 
 - `SOURCES.md`、`report.json`、`sources/`：固定版本、原始输入、构建源码及许可。
-- `rules.jsonl.gz`、`decisions.json`：原文位置、来源归属和保护处理。
+- `rules.jsonl.gz`、`decisions.json`：原文位置、来源归属和保护处理；`covered_by` 记录实际保留的覆盖规则，原有拦截范围仍然生效。
+- `report.json` 的 `optimization`：已有后缀覆盖精简的条数。
 - `validation.json`、`VALIDATION.md`、`engines.json`、`manifest.json`：差异、审核项、内核结果和封存指纹。
 
 日志与临时报告放在忽略的 `work/`、`artifacts/` 或 Actions 附件；附件保留 7 天，不作为唯一长期存档。

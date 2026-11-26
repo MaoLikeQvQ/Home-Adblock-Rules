@@ -197,6 +197,67 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(source["targets"], ["clash", "adguard"])
         self.assertTrue(source["url"].endswith("/dist/adguard-dns-full.txt"))
 
+    def reviewed_source(self, records):
+        path = self.root / 'config/sources.json'
+        config = json.loads(path.read_text())
+        config['sources'][0]['block_policy'] = 'reviewed'
+        path.write_text(json.dumps(config))
+        (self.root / 'config/reviewed-rules.json').write_text(json.dumps({'schema_version': 1, 'rules': records}))
+        # Keep one independent required base source so the output remains useful.
+        config['sources'].append({**config['sources'][0], 'id': 'base', 'block_policy': 'all'})
+        path.write_text(json.dumps(config))
+        (self.inputs / 'base.txt').write_text('||base.example.net^\n||second.example.net^\n')
+
+    def admission(self, rule='||example.com^'):
+        return {'source_id': 'test', 'rule': rule, 'app': 'unit-test fixture',
+                'reason': 'regression example', 'evidence': 'synthetic test only', 'reviewed_on': '2026-11-26'}
+
+    def test_reviewed_source_withholds_blocks_but_preserves_all_exceptions(self):
+        self.reviewed_source([])
+        report = self.generate()
+        source = report['sources'][0]
+        self.assertEqual(source['selection']['selected_blocks'], 0)
+        self.assertEqual(source['selection']['withheld_blocks'], 2)
+        self.assertEqual(source['allow_rules'], 1)
+        self.assertNotIn('DOMAIN-SUFFIX,example.com', (self.output / 'clash.yaml').read_text())
+        self.assertIn('@@||api.example.com^', (self.output / 'adguard.txt').read_text())
+        self.assertEqual((self.output / 'sources/test.txt').read_bytes(), self.source.read_bytes())
+        self.assertIn('config/reviewed-rules.json', [str(p.relative_to(self.output / 'sources'))
+                                                   for p in (self.output / 'sources').rglob('*.json')])
+
+    def test_reviewed_admission_keeps_native_scope_and_evidence(self):
+        record = self.admission()
+        self.reviewed_source([record])
+        report = self.generate()
+        self.assertEqual(report['sources'][0]['selection']['records'], [record])
+        dns = (self.output / 'adguard.txt').read_text()
+        self.assertIn('\n||example.com^\n', dns)
+        self.assertNotIn('\n||other.example.net^\n', dns)
+
+    def test_disappeared_reviewed_rule_fails_without_replacing_output(self):
+        self.reviewed_source([self.admission()])
+        self.generate()
+        old = (self.output / 'clash.yaml').read_bytes()
+        self.source.write_text('||changed.example.net^\n||another.example.net^\n')
+        with self.assertRaisesRegex(ValueError, 'disappeared'):
+            self.generate()
+        self.assertEqual((self.output / 'clash.yaml').read_bytes(), old)
+
+    def test_reviewed_records_require_real_fields_and_single_native_rule(self):
+        for record in [self.admission('||one.example^\n||two.example^'),
+                       self.admission('@@||example.com^'), {**self.admission(), 'evidence': ''},
+                       {**self.admission(), 'source_id': 'unknown'},
+                       {**self.admission(), 'reviewed_on': 'invalid'}]:
+            self.reviewed_source([record])
+            with self.subTest(record=record), self.assertRaises(ValueError):
+                self.generate()
+
+    def test_reviewed_source_requires_explicit_configuration(self):
+        self.reviewed_source([])
+        (self.root / 'config/reviewed-rules.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'require config/reviewed-rules.json'):
+            self.generate()
+
 
 if __name__ == "__main__":
     unittest.main()
