@@ -137,20 +137,20 @@
         "adguard"
       ],
       "min_rules": 10000,
-      "upstream_commit": "a9615d20042469573b31d33e8954e0c02f46db1e",
-      "resolved_url": "https://raw.githubusercontent.com/217heidai/adblockfilters/a9615d20042469573b31d33e8954e0c02f46db1e/adblockdns.txt",
-      "sha256": "833112981996a4cf458bcf2bfd1766a993f76763c67a878517a074d1acf18146",
-      "git_blob_sha1": "f687289dff39548cd09b940cac49cce7bd372e25",
+      "upstream_commit": "f4445c9fa879b5f256e08f6266c04f34ec093794",
+      "resolved_url": "https://raw.githubusercontent.com/217heidai/adblockfilters/f4445c9fa879b5f256e08f6266c04f34ec093794/adblockdns.txt",
+      "sha256": "7a0c0fbf87d7e53246c548e04f8a274b3bf433e105933899b7fb9a727246fbc7",
+      "git_blob_sha1": "d500472b3215eae9e9527f4cdcb2c3af5c3e565f",
       "snapshot": "sources/heidai-dns.txt",
-      "block_rules": 254927,
+      "block_rules": 255144,
       "allow_rules": 199,
       "contribution": {
         "clash": {
-          "input_block_rules": 254927,
-          "added_after_previous_sources": 254918,
+          "input_block_rules": 255144,
+          "added_after_previous_sources": 255135,
           "duplicates_with_previous_sources": 9,
-          "retained_in_output": 254893,
-          "exclusive_block_rules": 254266,
+          "retained_in_output": 255110,
+          "exclusive_block_rules": 254483,
           "exclusive_examples": [
             "DOMAIN-SUFFIX,0--d.com",
             "DOMAIN-SUFFIX,0-0.fr",
@@ -165,11 +165,11 @@
           ]
         },
         "adguard": {
-          "input_block_rules": 254927,
-          "added_after_previous_sources": 254316,
+          "input_block_rules": 255144,
+          "added_after_previous_sources": 254533,
           "duplicates_with_previous_sources": 611,
-          "retained_in_output": 254894,
-          "exclusive_block_rules": 254251,
+          "retained_in_output": 255111,
+          "exclusive_block_rules": 254468,
           "exclusive_examples": [
             "||0--d.com^",
             "||0-0.fr^",
@@ -197,8 +197,8 @@
         "adguard"
       ],
       "min_rules": 500,
-      "upstream_commit": "094c0c606c6322cc05670d5c1b8939fa7d9c0ce0",
-      "resolved_url": "https://raw.githubusercontent.com/abclq/home-dns-adblock/094c0c606c6322cc05670d5c1b8939fa7d9c0ce0/dist/adguard-dns-full.txt",
+      "upstream_commit": "e067ab108ba4bcb0b10d86d3ac21d33cf19a6fa3",
+      "resolved_url": "https://raw.githubusercontent.com/abclq/home-dns-adblock/e067ab108ba4bcb0b10d86d3ac21d33cf19a6fa3/dist/adguard-dns-full.txt",
       "sha256": "2de281f86a2c977dec3169d59ae2c2764311f184426038d10a4941d0b0d823f3",
       "git_blob_sha1": "98bde2862bf79d75b69e3a52b302b923940f9363",
       "snapshot": "sources/home-dns.txt",
@@ -247,16 +247,16 @@
     }
   ],
   "counts": {
-    "clash_block": 256270,
+    "clash_block": 256487,
     "clash_allow": 199,
-    "adguard_block": 255291,
+    "adguard_block": 255508,
     "adguard_allow": 199
   },
   "local_clash_only_rules": [],
   "deduplication": "identical normalized rules; matching scope preserved",
   "output_sha256": {
-    "clash.yaml": "dd149a97605705e6a9f22adeb01bd7857766fcfd7f1702a3e20e235669b5f29a",
+    "clash.yaml": "22fc8bf0a50b770e749dfc897c1f10ea98a9c7ec3b7e066464aa9ba4e5bb0213",
     "clash-allow.yaml": "75e41d86009994d1de1bafe3378fea8f31e6e92bcfa91b9413be7b284fad62db",
-    "adguard.txt": "fc43560620a7b2dc9360dbfbfc30b50ce5fd15b1c6f8839cb221ae92724205b8"
+    "adguard.txt": "7bcb13246da841ac048291b14e611b0537b5d0107a53d732cdb336820540e6f0"
   }
 }

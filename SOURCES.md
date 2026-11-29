@@ -54,13 +54,13 @@ DOMAIN,ad-cdn.qingting.fm
 ## 217heidai AdBlock DNS Filters
 
 - 项目：https://github.com/217heidai/adblockfilters
-- 实际下载：https://raw.githubusercontent.com/217heidai/adblockfilters/a9615d20042469573b31d33e8954e0c02f46db1e/adblockdns.txt
+- 实际下载：https://raw.githubusercontent.com/217heidai/adblockfilters/f4445c9fa879b5f256e08f6266c04f34ec093794/adblockdns.txt
 - 原始快照：[sources/heidai-dns.txt](sources/heidai-dns.txt)
-- 上游提交：`a9615d20042469573b31d33e8954e0c02f46db1e`
-- SHA-256：`833112981996a4cf458bcf2bfd1766a993f76763c67a878517a074d1acf18146`
-- Git Blob SHA-1：`f687289dff39548cd09b940cac49cce7bd372e25`
-- 解析结果：拦截 254927 条，放行 199 条。
-- clash：按来源顺序新增 254918 条；与之前来源重复 9 条；最终保留 254893 条；该来源独有 254266 条。
+- 上游提交：`f4445c9fa879b5f256e08f6266c04f34ec093794`
+- SHA-256：`7a0c0fbf87d7e53246c548e04f8a274b3bf433e105933899b7fb9a727246fbc7`
+- Git Blob SHA-1：`d500472b3215eae9e9527f4cdcb2c3af5c3e565f`
+- 解析结果：拦截 255144 条，放行 199 条。
+- clash：按来源顺序新增 255135 条；与之前来源重复 9 条；最终保留 255110 条；该来源独有 254483 条。
 
 独有规则示例：
 
@@ -77,7 +77,7 @@ DOMAIN-SUFFIX,0.net.easyjet.com
 DOMAIN-SUFFIX,0.nextyourcontent.com
 ```
 
-- adguard：按来源顺序新增 254316 条；与之前来源重复 611 条；最终保留 254894 条；该来源独有 254251 条。
+- adguard：按来源顺序新增 254533 条；与之前来源重复 611 条；最终保留 255111 条；该来源独有 254468 条。
 
 独有规则示例：
 
@@ -98,9 +98,9 @@ DOMAIN-SUFFIX,0.nextyourcontent.com
 ## abclq Home DNS Adblock（精确规则 + 上游全量）
 
 - 项目：https://github.com/abclq/home-dns-adblock
-- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/094c0c606c6322cc05670d5c1b8939fa7d9c0ce0/dist/adguard-dns-full.txt
+- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/e067ab108ba4bcb0b10d86d3ac21d33cf19a6fa3/dist/adguard-dns-full.txt
 - 原始快照：[sources/home-dns.txt](sources/home-dns.txt)
-- 上游提交：`094c0c606c6322cc05670d5c1b8939fa7d9c0ce0`
+- 上游提交：`e067ab108ba4bcb0b10d86d3ac21d33cf19a6fa3`
 - SHA-256：`2de281f86a2c977dec3169d59ae2c2764311f184426038d10a4941d0b0d823f3`
 - Git Blob SHA-1：`98bde2862bf79d75b69e3a52b302b923940f9363`
 - 解析结果：拦截 1019 条，放行 0 条。
