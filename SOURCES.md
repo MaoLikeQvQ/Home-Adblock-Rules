@@ -54,13 +54,13 @@ DOMAIN,ad-cdn.qingting.fm
 ## 217heidai AdBlock DNS Filters
 
 - 项目：https://github.com/217heidai/adblockfilters
-- 实际下载：https://raw.githubusercontent.com/217heidai/adblockfilters/f4445c9fa879b5f256e08f6266c04f34ec093794/adblockdns.txt
+- 实际下载：https://raw.githubusercontent.com/217heidai/adblockfilters/27d7794ba60055a4bb6d33fe6272fab74b0f34bc/adblockdns.txt
 - 原始快照：[sources/heidai-dns.txt](sources/heidai-dns.txt)
-- 上游提交：`f4445c9fa879b5f256e08f6266c04f34ec093794`
-- SHA-256：`7a0c0fbf87d7e53246c548e04f8a274b3bf433e105933899b7fb9a727246fbc7`
-- Git Blob SHA-1：`d500472b3215eae9e9527f4cdcb2c3af5c3e565f`
-- 解析结果：拦截 255144 条，放行 199 条。
-- clash：按来源顺序新增 255135 条；与之前来源重复 9 条；最终保留 255110 条；该来源独有 254483 条。
+- 上游提交：`27d7794ba60055a4bb6d33fe6272fab74b0f34bc`
+- SHA-256：`254eae34f44b33e3a897ace1fb0bad356d04481bfd7c91b1183875d30a414b77`
+- Git Blob SHA-1：`cbb225e64f4699d78a60ac9349aa2ecbd5cc6de1`
+- 解析结果：拦截 257988 条，放行 199 条。
+- clash：按来源顺序新增 257979 条；与之前来源重复 9 条；最终保留 257954 条；该来源独有 257325 条。
 
 独有规则示例：
 
@@ -77,7 +77,7 @@ DOMAIN-SUFFIX,0.net.easyjet.com
 DOMAIN-SUFFIX,0.nextyourcontent.com
 ```
 
-- adguard：按来源顺序新增 254533 条；与之前来源重复 611 条；最终保留 255111 条；该来源独有 254468 条。
+- adguard：按来源顺序新增 257375 条；与之前来源重复 613 条；最终保留 257955 条；该来源独有 257310 条。
 
 独有规则示例：
 
@@ -98,13 +98,13 @@ DOMAIN-SUFFIX,0.nextyourcontent.com
 ## abclq Home DNS Adblock（精确规则 + 上游全量）
 
 - 项目：https://github.com/abclq/home-dns-adblock
-- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/e067ab108ba4bcb0b10d86d3ac21d33cf19a6fa3/dist/adguard-dns-full.txt
+- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/9f7bb357f2d8eb2906a6995536f9bb6c207ae093/dist/adguard-dns-full.txt
 - 原始快照：[sources/home-dns.txt](sources/home-dns.txt)
-- 上游提交：`e067ab108ba4bcb0b10d86d3ac21d33cf19a6fa3`
+- 上游提交：`9f7bb357f2d8eb2906a6995536f9bb6c207ae093`
 - SHA-256：`2de281f86a2c977dec3169d59ae2c2764311f184426038d10a4941d0b0d823f3`
 - Git Blob SHA-1：`98bde2862bf79d75b69e3a52b302b923940f9363`
 - 解析结果：拦截 1019 条，放行 0 条。
-- clash：按来源顺序新增 389 条；与之前来源重复 630 条；最终保留 1019 条；该来源独有 389 条。
+- clash：按来源顺序新增 387 条；与之前来源重复 632 条；最终保留 1019 条；该来源独有 387 条。
 
 独有规则示例：
 
@@ -112,13 +112,13 @@ DOMAIN-SUFFIX,0.nextyourcontent.com
 DOMAIN-SUFFIX,a0.app.xiaomi.com
 DOMAIN-SUFFIX,aaid.umeng.com
 DOMAIN-SUFFIX,activity-ag.awemeughun.com
-DOMAIN-SUFFIX,ad-download.hismarttv.com
 DOMAIN-SUFFIX,ad.doubleclick.net
 DOMAIN-SUFFIX,ad.hpplay.cn
 DOMAIN-SUFFIX,ad.player.baidu.com
 DOMAIN-SUFFIX,ad.shenshiads.com
 DOMAIN-SUFFIX,adc.hpplay.cn
 DOMAIN-SUFFIX,adcdn.hpplay.cn
+DOMAIN-SUFFIX,adclick.g.doubleclick.net
 ```
 
 - adguard：按来源顺序新增 26 条；与之前来源重复 993 条；最终保留 1019 条；该来源独有 26 条。
