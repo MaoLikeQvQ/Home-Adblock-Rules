@@ -531,6 +531,13 @@ New pattern, IP or compiled exception rule
 - 目标：clash_block
 - 规则：`AND,((IP-CIDR,38.190.225.166/32,no-resolve),(NOT,((OR,((DOMAIN-SUFFIX,5471782.fls.doubleclick.net),(DOMAIN-SUFFIX,79423.analytics.edgekey.net),(DOMAIN-SUFFIX,a.sellpoint.net),(DOMAIN-SUFFIX,aax-fe.amazon.co.jp),(DOMAIN-SUFFIX,ac.ebis.ne.jp),(DOMAIN-SUFFIX,acs-m.daraz.com.bd),(DOMAIN-SUFFIX,acs-m.daraz.pk),(DOMAIN-SUFFIX,action.metaffiliation.com),(DOMAIN-SUFFIX,ad.kazakinfo.com),(DOMAIN-SUFFIX,ad.ourgame.com),(DOMAIN-SUFFIX,adblock.adguard.com),(DOMAIN-SUFFIX,admin.dable.io),(DOMAIN-SUFFIX,admin.mailchimp.com),(DOMAIN-SUFFIX,adv.bloop.info),(DOMAIN-SUFFIX,advert.kf5.com),(DOMAIN-SUFFIX,afi-b.com),(DOMAIN-SUFFIX,alllaw.112.2o7.net),(DOMAIN-SUFFIX,analytics.amplitude.com),(DOMAIN-SUFFIX,analytics.cibc.com),(DOMAIN-SUFFIX,anwb.webpower.eu),(DOMAIN-SUFFIX,ap01.records.in.treasuredata.com),(DOMAIN-SUFFIX,api.ads.tvb.com),(DOMAIN-SUFFIX,api.docodoco.jp),(DOMAIN-SUFFIX,api.karte.io),(DOMAIN-SUFFIX,app-advertise.zhihuishu.com),(DOMAIN-SUFFIX,app.adjust.com),(DOMAIN-SUFFIX,app.appsflyer.com),(DOMAIN-SUFFIX,artifactory.appodeal.com),(DOMAIN-SUFFIX,awin1.com),(DOMAIN-SUFFIX,banner.dna.fi),(DOMAIN-SUFFIX,belgium.wolterskluwer.com),(DOMAIN-SUFFIX,c.office.com),(DOMAIN-SUFFIX,captcha.su.baidu.com),(DOMAIN-SUFFIX,catchup.thisisdax.com),(DOMAIN-SUFFIX,cbsi.map.fastly.net),(DOMAIN-SUFFIX,cdn.atmedia.hu),(DOMAIN-SUFFIX,cdn.datatables.net),(DOMAIN-SUFFIX,cdn.duurzaam.greenchoice.nl),(DOMAIN-SUFFIX,cdn.rozetka.com.ua),(DOMAIN-SUFFIX,chaturbate.com),(DOMAIN-SUFFIX,cindyholbrook.lpages.co),(DOMAIN-SUFFIX,citiintl.122.2o7.net),(DOMAIN-SUFFIX,cj.dotomi.com),(DOMAIN-SUFFIX,cl.link-ag.net),(DOMAIN-SUFFIX,classliving.lpages.co),(DOMAIN-SUFFIX,click.appcast.io),(DOMAIN-SUFFIX,click.avs.io),(DOMAIN-SUFFIX,click.cptrack.de),(DOMAIN-SUFFIX,click.simba.taobao.com),(DOMAIN-SUFFIX,click.trafficguard.ai),(DOMAIN-SUFFIX,click.virt.exacttarget.com),(DOMAIN-SUFFIX,clickattr.wayup.com),(DOMAIN-SUFFIX,cm-beacon.nakanohito.jp),(DOMAIN-SUFFIX,cm-widget.nakanohito.jp),(DOMAIN-SUFFIX,cmp.inmobi.com),(DOMAIN-SUFFIX,cmp.osano.com),(DOMAIN-SUFFIX,content.ingbank.pl),(DOMAIN-SUFFIX,content.viralize.tv),(DOMAIN-SUFFIX,crm-cdn.peek-cloppenburg.com),(DOMAIN-SUFFIX,cs.silverpop.com),(DOMAIN-SUFFIX,cutcaptcha.com),(DOMAIN-SUFFIX,daikoku.ebis.ne.jp),(DOMAIN-SUFFIX,data.digital.costco.ca),(DOMAIN-SUFFIX,data.digital.costco.com),(DOMAIN-SUFFIX,data.email.premierleague.com),(DOMAIN-SUFFIX,data.notify.macys.com),(DOMAIN-SUFFIX,data.orders.costco.ca),(DOMAIN-SUFFIX,data.orders.costco.com),(DOMAIN-SUFFIX,data.promo.timhortons.ca),(DOMAIN-SUFFIX,developers.google.com),(DOMAIN-SUFFIX,download.adguard.com),(DOMAIN-SUFFIX,e.customeriomail.com),(DOMAIN-SUFFIX,email.awscloud.com),(DOMAIN-SUFFIX,email.elitedangerous.com),(DOMAIN-SUFFIX,emails.educause.edu),(DOMAIN-SUFFIX,f-gear.ec-optimizer.com),(DOMAIN-SUFFIX,feed.adrelayer.com),(DOMAIN-SUFFIX,forum.notebookreview.com),(DOMAIN-SUFFIX,gate.first-id.fr),(DOMAIN-SUFFIX,get.neofinancial.com),(DOMAIN-SUFFIX,go.adjust.com),(DOMAIN-SUFFIX,go.redirectingat.com),(DOMAIN-SUFFIX,go.scorptec.com.au),(DOMAIN-SUFFIX,goto.target.com),(DOMAIN-SUFFIX,goto.walmart.com),(DOMAIN-SUFFIX,grp07.ias.rakuten.co.jp),(DOMAIN-SUFFIX,gs.statcounter.com),(DOMAIN-SUFFIX,hb.afl.rakuten.co.jp),(DOMAIN-SUFFIX,health.halodoc.com),(DOMAIN-SUFFIX,hidive.com),(DOMAIN-SUFFIX,home.focusatwill.com),(DOMAIN-SUFFIX,href.li),(DOMAIN-SUFFIX,ia.hit.interia.pl),(DOMAIN-SUFFIX,id.i2i.jp),(DOMAIN-SUFFIX,img.ads.tvb.com),(DOMAIN-SUFFIX,infra-api.newrelic.com),(DOMAIN-SUFFIX,injections.adguard.org),(DOMAIN-SUFFIX,intersport.peerius.com),(DOMAIN-SUFFIX,itoya.ec-optimizer.com),(DOMAIN-SUFFIX,js.monitor.azure.com),(DOMAIN-SUFFIX,learn.khanacademy.org),(DOMAIN-SUFFIX,link.meet5.net),(DOMAIN-SUFFIX,link.morningbrew.com),(DOMAIN-SUFFIX,link.sylikes.com),(DOMAIN-SUFFIX,linka.page),(DOMAIN-SUFFIX,links.e.theatlantic.com),(DOMAIN-SUFFIX,links.getblueshift.com),(DOMAIN-SUFFIX,local.adguard.org),(DOMAIN-SUFFIX,log.mmstat.com),(DOMAIN-SUFFIX,logentries.com),(DOMAIN-SUFFIX,login.gaijin.net),(DOMAIN-SUFFIX,login.sendpulse.com),(DOMAIN-SUFFIX,ma135-r.analytics.edgekey.net),(DOMAIN-SUFFIX,manwa.me),(DOMAIN-SUFFIX,marketing.net.idealo-partner.com),(DOMAIN-SUFFIX,media-consumer365.desigual.com),(DOMAIN-SUFFIX,my.tealiumiq.com),(DOMAIN-SUFFIX,netatmo.commander1.com),(DOMAIN-SUFFIX,news.warhammer.com),(DOMAIN-SUFFIX,nineto5mac-d.openx.net),(DOMAIN-SUFFIX,oa.tr.line.me),(DOMAIN-SUFFIX,obituaries.startribune.com),(DOMAIN-SUFFIX,obituaries.therecord.com),(DOMAIN-SUFFIX,obituaries.thestar.com),(DOMAIN-SUFFIX,obituaries.toacorn.com),(DOMAIN-SUFFIX,official.paymaya.com),(DOMAIN-SUFFIX,om-ssl.consorsbank.de),(DOMAIN-SUFFIX,omniture.walmart.com),(DOMAIN-SUFFIX,omsc.kpn.com),(DOMAIN-SUFFIX,oneline.nextday.media),(DOMAIN-SUFFIX,onl.bz),(DOMAIN-SUFFIX,pagead.l.doubleclick.net),(DOMAIN-SUFFIX,partner.everydays.de),(DOMAIN-SUFFIX,partner.o2online.de),(DOMAIN-SUFFIX,pgpartner.com),(DOMAIN-SUFFIX,pics.porn300.com),(DOMAIN-SUFFIX,prod.impartner.live),(DOMAIN-SUFFIX,promo.gramedia.com),(DOMAIN-SUFFIX,proto2ad.durasite.net),(DOMAIN-SUFFIX,pt.afl.rakuten.co.jp),(DOMAIN-SUFFIX,public-cis.exponea.com),(DOMAIN-SUFFIX,puma.112.2o7.net),(DOMAIN-SUFFIX,puzzles-games-api.gp-prod.conde.digital),(DOMAIN-SUFFIX,px.a8.net),(DOMAIN-SUFFIX,radiofrance.targetspot.com),(DOMAIN-SUFFIX,rd.bizrate.com),(DOMAIN-SUFFIX,recommender.scarabresearch.com),(DOMAIN-SUFFIX,redir.ownpage.fr),(DOMAIN-SUFFIX,redirect.appmetrica.yandex.com),(DOMAIN-SUFFIX,redirect.disqus.com),(DOMAIN-SUFFIX,ref.rbauction.com),(DOMAIN-SUFFIX,refer.discover.com),(DOMAIN-SUFFIX,remembering.ca),(DOMAIN-SUFFIX,reports.adguard.com),(DOMAIN-SUFFIX,res.ads.nicovideo.jp),(DOMAIN-SUFFIX,s.bluecore.com),(DOMAIN-SUFFIX,s.optnx.com),(DOMAIN-SUFFIX,s1.wp.com),(DOMAIN-SUFFIX,sax.sina.com.cn),(DOMAIN-SUFFIX,sbs.demdex.net),(DOMAIN-SUFFIX,secureimage.securedataimages.com),(DOMAIN-SUFFIX,sedge.nfl.com),(DOMAIN-SUFFIX,sgqcvfjvr.onet.pl),(DOMAIN-SUFFIX,smtp.focusgroupresearch.com),(DOMAIN-SUFFIX,sobot.com),(DOMAIN-SUFFIX,spartaindependent.com),(DOMAIN-SUFFIX,ssai.aniview.com),(DOMAIN-SUFFIX,stash.roistat.com),(DOMAIN-SUFFIX,stats.britishbaseball.org.uk),(DOMAIN-SUFFIX,str.hit.gemius.pl),(DOMAIN-SUFFIX,support-beacon.nakanohito.jp),(DOMAIN-SUFFIX,support-widget.nakanohito.jp),(DOMAIN-SUFFIX,surveymyopinion.researchnow.com),(DOMAIN-SUFFIX,swasc.homedepot.com),(DOMAIN-SUFFIX,tags.crwdcntrl.net),(DOMAIN-SUFFIX,taiga.maven.io),(DOMAIN-SUFFIX,tlh.gedidigital.it),(DOMAIN-SUFFIX,tms.capitalone.com),(DOMAIN-SUFFIX,torimochi.line-apps.com),(DOMAIN-SUFFIX,tr.rdrtr.com),(DOMAIN-SUFFIX,track.rutarget.ru),(DOMAIN-SUFFIX,track.webgains.com),(DOMAIN-SUFFIX,trk.ecomm.lenovo.com),(DOMAIN-SUFFIX,unsubscribe.email.premierleague.com),(DOMAIN-SUFFIX,unsubscribe.lhinsights.com),(DOMAIN-SUFFIX,used.ca),(DOMAIN-SUFFIX,validate.perfdrive.com),(DOMAIN-SUFFIX,vcentry2.valuecommerce.ne.jp),(DOMAIN-SUFFIX,vcentry3.valuecommerce.ne.jp),(DOMAIN-SUFFIX,vitacost.122.2o7.net),(DOMAIN-SUFFIX,wan.douyu.com),(DOMAIN-SUFFIX,webstatic.nero.com),(DOMAIN-SUFFIX,www.datadoghq-browser-agent.com),(DOMAIN-SUFFIX,www.dogpile.com),(DOMAIN-SUFFIX,www.googleadservices.com),(DOMAIN-SUFFIX,www.jdoqocy.com),(DOMAIN-SUFFIX,www.statcounter.com),(DOMAIN-SUFFIX,wwwimage-tve.cbsstatic.com),(DOMAIN-SUFFIX,x2.ifengimg.com))))))`
 
+### scope-3209f8458adc62c6
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,1120.com.tw`
+
 ### scope-38815ac1d98333c4
 
 Broader suffix replaced exact/subdomain
@@ -544,6 +551,41 @@ Broader suffix replaced exact/subdomain
 
 - 目标：unknown
 - 规则：`DOMAIN-SUFFIX,abcjmp.com`
+
+### scope-8ab17c1be08b0d37
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,aeronautica.gob.pa`
+
+### scope-79be65e4d25acbb8
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,affiliatefuture.co.uk`
+
+### scope-947444ba451368b9
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,api.qgraph.io`
+
+### scope-2e7171000387e13b
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,cjkassociates.co.in`
+
+### scope-f38571fa5fd10fe7
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,cm.ksmobile.com`
 
 ### scope-b62efbd6222f4ca2
 
@@ -559,12 +601,33 @@ Broader suffix replaced exact/subdomain
 - 目标：unknown
 - 规则：`DOMAIN-SUFFIX,cz.cc`
 
+### scope-2ab451cdf8f50267
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,darley.co.uk`
+
 ### scope-0953ad75afdc32f7
 
 Broader suffix replaced exact/subdomain
 
 - 目标：unknown
 - 规则：`DOMAIN-SUFFIX,dennec-systems.de`
+
+### scope-224796de2a8e5e54
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,edirectory.co.uk`
+
+### scope-c462ae03d23d8a4c
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,elc.tomsk.ru`
 
 ### scope-4d006f9ad5aade3f
 
@@ -601,12 +664,40 @@ Broader suffix replaced exact/subdomain
 - 目标：unknown
 - 规则：`DOMAIN-SUFFIX,hi1222.com`
 
+### scope-90401441c0555bea
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,i.cdn.cnn.com`
+
+### scope-bb9085aea520c1c9
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,izu.co.jp`
+
+### scope-be0dc375f2e63661
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,miyazaki-catv.ne.jp`
+
 ### scope-e774c69ebef860fb
 
 Broader suffix replaced exact/subdomain
 
 - 目标：unknown
 - 规则：`DOMAIN-SUFFIX,mspy.com`
+
+### scope-355e091930a01446
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,nas-k.co.jp`
 
 ### scope-360948c8c960e7d4
 
@@ -636,12 +727,26 @@ Broader suffix replaced exact/subdomain
 - 目标：unknown
 - 规则：`DOMAIN-SUFFIX,polandvending.pl`
 
+### scope-ca7955ea427a7815
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,qgr.ph`
+
 ### scope-4b8dc4260983dd4b
 
 Broader suffix replaced exact/subdomain
 
 - 目标：unknown
 - 规则：`DOMAIN-SUFFIX,securetrackingnode.com`
+
+### scope-17d4de1d1daef935
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,sky-net.or.jp`
 
 ### scope-3d78af7bc5349334
 
@@ -664,6 +769,13 @@ Broader suffix replaced exact/subdomain
 - 目标：unknown
 - 规则：`DOMAIN-SUFFIX,ss.handyhand.dk`
 
+### scope-87ac361a88e1a122
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,sun-inet.or.jp`
+
 ### scope-b47a6f92d07a7270
 
 Broader suffix replaced exact/subdomain
@@ -678,6 +790,27 @@ Broader suffix replaced exact/subdomain
 - 目标：unknown
 - 规则：`DOMAIN-SUFFIX,tirinavoxolano.com`
 
+### scope-dbebd90b7b015b40
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,trvl-px.com.edgekey.net`
+
+### scope-a5dcb8a79410b38e
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,web3000.co.uk`
+
+### scope-41e2cf8639695bea
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`DOMAIN-SUFFIX,weplayer.cc`
+
 ### scope-18da448f716a80af
 
 Broader suffix replaced exact/subdomain
@@ -688,6 +821,13 @@ Broader suffix replaced exact/subdomain
 ### allow-change-clash_allow
 
 Allow scope changed
+
+### scope-ef72a0c47af97045
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||1120.com.tw^`
 
 ### scope-a2a182d287f5965f
 
@@ -703,6 +843,41 @@ Broader suffix replaced exact/subdomain
 - 目标：unknown
 - 规则：`||abcjmp.com^`
 
+### scope-9b6cc8eca3fc96ba
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||aeronautica.gob.pa^`
+
+### scope-26ebd0fffc9d1aa6
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||affiliatefuture.co.uk^`
+
+### scope-089a8b472f0429c5
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||api.qgraph.io^`
+
+### scope-01446660cecaa60b
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||cjkassociates.co.in^`
+
+### scope-ad2ac1dadb14d546
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||cm.ksmobile.com^`
+
 ### scope-1770da29049cb78e
 
 Broader suffix replaced exact/subdomain
@@ -717,12 +892,33 @@ Broader suffix replaced exact/subdomain
 - 目标：unknown
 - 规则：`||cz.cc^`
 
+### scope-dbab11a024ccb5a2
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||darley.co.uk^`
+
 ### scope-829ae38801bc9128
 
 Broader suffix replaced exact/subdomain
 
 - 目标：unknown
 - 规则：`||dennec-systems.de^`
+
+### scope-4a076d30b5216c26
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||edirectory.co.uk^`
+
+### scope-5263bea9ccffb2c3
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||elc.tomsk.ru^`
 
 ### scope-e716a0bd5f4006a8
 
@@ -759,12 +955,40 @@ Broader suffix replaced exact/subdomain
 - 目标：unknown
 - 规则：`||hi1222.com^`
 
+### scope-e279646d3e793890
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||i.cdn.cnn.com^`
+
+### scope-f59243fd8ab895c8
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||izu.co.jp^`
+
+### scope-3a3c3a3d4a1a1d89
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||miyazaki-catv.ne.jp^`
+
 ### scope-dc8877ae93f58787
 
 Broader suffix replaced exact/subdomain
 
 - 目标：unknown
 - 规则：`||mspy.com^`
+
+### scope-f9466d27383e6ba5
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||nas-k.co.jp^`
 
 ### scope-7c4a1c6501560260
 
@@ -794,12 +1018,26 @@ Broader suffix replaced exact/subdomain
 - 目标：unknown
 - 规则：`||polandvending.pl^`
 
+### scope-69d987d857e3e56d
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||qgr.ph^`
+
 ### scope-e0a33627f9c7d1a9
 
 Broader suffix replaced exact/subdomain
 
 - 目标：unknown
 - 规则：`||securetrackingnode.com^`
+
+### scope-c010bf460b415fe3
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||sky-net.or.jp^`
 
 ### scope-481735b38b089547
 
@@ -822,6 +1060,13 @@ Broader suffix replaced exact/subdomain
 - 目标：unknown
 - 规则：`||ss.handyhand.dk^`
 
+### scope-fee69a70b510ea67
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||sun-inet.or.jp^`
+
 ### scope-d1ff43e06b6358e3
 
 Broader suffix replaced exact/subdomain
@@ -835,6 +1080,27 @@ Broader suffix replaced exact/subdomain
 
 - 目标：unknown
 - 规则：`||tirinavoxolano.com^`
+
+### scope-4f2881c79bab83a6
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||trvl-px.com.edgekey.net^`
+
+### scope-821ba6a9ed8bc313
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||web3000.co.uk^`
+
+### scope-d18c550010a5fe40
+
+Broader suffix replaced exact/subdomain
+
+- 目标：unknown
+- 规则：`||weplayer.cc^`
 
 ### scope-929a23c0de7eb671
 
