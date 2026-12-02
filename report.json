@@ -61,20 +61,20 @@
         "clash"
       ],
       "min_rules": 500,
-      "upstream_commit": "8965815bf3978bdaccdd7a18ec694db67e14d5c1",
-      "resolved_url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/8965815bf3978bdaccdd7a18ec694db67e14d5c1/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml",
-      "sha256": "58a85bfdfccb48f7038bb520df4f5c67ffa44a79c0e14aa962777847a3614845",
-      "git_blob_sha1": "10dc8e692d84abea01320632a5bc2a992d689007",
+      "upstream_commit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
+      "resolved_url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/b70d71b65b83e0c152641bb6bb4dcf5375e286b7/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml",
+      "sha256": "eadaa338c709ccc89ede120e36fd330a4f8cc9f4e1ac3f3a4dd981159fdbff52",
+      "git_blob_sha1": "06a2bba2627b7f997e7c6cebe15ef8fd0f3edc3a",
       "snapshot": "sources/awa-clash.txt",
-      "block_rules": 998,
+      "block_rules": 997,
       "allow_rules": 0,
       "contribution": {
         "clash": {
-          "input_block_rules": 998,
-          "added_after_previous_sources": 998,
+          "input_block_rules": 997,
+          "added_after_previous_sources": 997,
           "duplicates_with_previous_sources": 0,
-          "retained_in_output": 997,
-          "exclusive_block_rules": 985,
+          "retained_in_output": 996,
+          "exclusive_block_rules": 984,
           "exclusive_examples": [
             "DOMAIN,1500020991.vodplayer.wxamedia.com",
             "DOMAIN,1500022744.vodplayer.wxamedia.com",
@@ -101,19 +101,19 @@
         "adguard"
       ],
       "min_rules": 500,
-      "upstream_commit": "8965815bf3978bdaccdd7a18ec694db67e14d5c1",
-      "resolved_url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/8965815bf3978bdaccdd7a18ec694db67e14d5c1/AWAvenue-Ads-Rule.txt",
-      "sha256": "9c7204be5180e33ed97d2f7b8dc9fc1b61e6aabdaafa149ed9165636294f7f7b",
-      "git_blob_sha1": "f1b2b2feff996920c151119252eb1197e550e248",
+      "upstream_commit": "b70d71b65b83e0c152641bb6bb4dcf5375e286b7",
+      "resolved_url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/b70d71b65b83e0c152641bb6bb4dcf5375e286b7/AWAvenue-Ads-Rule.txt",
+      "sha256": "a49cc55c3f4e446b0cbb486914c231317261b93be3d8f1b38bb45d3a85f3ee5c",
+      "git_blob_sha1": "b1bcc77e0c3e3e718e68558abdce383a941229a9",
       "snapshot": "sources/awa-dns.txt",
-      "block_rules": 982,
+      "block_rules": 981,
       "allow_rules": 0,
       "contribution": {
         "adguard": {
-          "input_block_rules": 982,
-          "added_after_previous_sources": 982,
+          "input_block_rules": 981,
+          "added_after_previous_sources": 981,
           "duplicates_with_previous_sources": 0,
-          "retained_in_output": 981,
+          "retained_in_output": 980,
           "exclusive_block_rules": 5,
           "exclusive_examples": [
             "*-ad.sm.cn*",
@@ -137,20 +137,20 @@
         "adguard"
       ],
       "min_rules": 10000,
-      "upstream_commit": "0a451022705e6dcc26e888df5226f04ee75fa916",
-      "resolved_url": "https://raw.githubusercontent.com/217heidai/adblockfilters/0a451022705e6dcc26e888df5226f04ee75fa916/adblockdns.txt",
-      "sha256": "78458b5d104619df043534a4da154b794d95cd8cd1e3b12b1676350ccc14345e",
-      "git_blob_sha1": "68e3a24fa932fcddbcf32b2f0d0bc7343a3c200d",
+      "upstream_commit": "d33ace72b065141ce805d4f52dc9604800c1edca",
+      "resolved_url": "https://raw.githubusercontent.com/217heidai/adblockfilters/d33ace72b065141ce805d4f52dc9604800c1edca/adblockdns.txt",
+      "sha256": "cc4e16027d6bea97a37b5e15176770ddca01d5b4120ec2e113a7170cf37b523d",
+      "git_blob_sha1": "7ac9a8afffaed1a8870341a6be9c26e33f932257",
       "snapshot": "sources/heidai-dns.txt",
-      "block_rules": 257896,
+      "block_rules": 258437,
       "allow_rules": 199,
       "contribution": {
         "clash": {
-          "input_block_rules": 257896,
-          "added_after_previous_sources": 257887,
+          "input_block_rules": 258437,
+          "added_after_previous_sources": 258428,
           "duplicates_with_previous_sources": 9,
-          "retained_in_output": 257862,
-          "exclusive_block_rules": 257233,
+          "retained_in_output": 258403,
+          "exclusive_block_rules": 257774,
           "exclusive_examples": [
             "DOMAIN-SUFFIX,0--d.com",
             "DOMAIN-SUFFIX,0-0.fr",
@@ -165,11 +165,11 @@
           ]
         },
         "adguard": {
-          "input_block_rules": 257896,
-          "added_after_previous_sources": 257283,
-          "duplicates_with_previous_sources": 613,
-          "retained_in_output": 257863,
-          "exclusive_block_rules": 257218,
+          "input_block_rules": 258437,
+          "added_after_previous_sources": 257825,
+          "duplicates_with_previous_sources": 612,
+          "retained_in_output": 258404,
+          "exclusive_block_rules": 257759,
           "exclusive_examples": [
             "||0--d.com^",
             "||0-0.fr^",
@@ -197,8 +197,8 @@
         "adguard"
       ],
       "min_rules": 500,
-      "upstream_commit": "185d0395b9e1fe354ccabe45caaf687ae210cc83",
-      "resolved_url": "https://raw.githubusercontent.com/abclq/home-dns-adblock/185d0395b9e1fe354ccabe45caaf687ae210cc83/dist/adguard-dns-full.txt",
+      "upstream_commit": "cc42b4638aeb72be18f9f84eee48327dd12d2c03",
+      "resolved_url": "https://raw.githubusercontent.com/abclq/home-dns-adblock/cc42b4638aeb72be18f9f84eee48327dd12d2c03/dist/adguard-dns-full.txt",
       "sha256": "2de281f86a2c977dec3169d59ae2c2764311f184426038d10a4941d0b0d823f3",
       "git_blob_sha1": "98bde2862bf79d75b69e3a52b302b923940f9363",
       "snapshot": "sources/home-dns.txt",
@@ -247,16 +247,16 @@
     }
   ],
   "counts": {
-    "clash_block": 259237,
+    "clash_block": 259777,
     "clash_allow": 199,
-    "adguard_block": 258258,
+    "adguard_block": 258799,
     "adguard_allow": 199
   },
   "local_clash_only_rules": [],
   "deduplication": "identical normalized rules; matching scope preserved",
   "output_sha256": {
-    "clash.yaml": "3fd8bc5f0d20a30b42c213a4ab1e4bba0aa78f2513d7e85246eb6c149f0217e4",
+    "clash.yaml": "3ffe06d8b69e3a8e335e95c4917a11f52e3fce10c6089e40a9767f17ac8f06aa",
     "clash-allow.yaml": "75e41d86009994d1de1bafe3378fea8f31e6e92bcfa91b9413be7b284fad62db",
-    "adguard.txt": "13c7c69f2cfb18d7ed7acfab91c0e4738c257d43ece2f55f17255e47f7fb1906"
+    "adguard.txt": "ce2a76e7e8dc7f4fb283a6f17ace286b26ea4e93974e23b8422caff4fbf3f5a9"
   }
 }
