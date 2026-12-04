@@ -239,12 +239,14 @@ def build(root: Path, output: Path, repository: str, source_dir: Path | None = N
                     item['rule'] in rules for item in compact_decisions)
 
     repo_url = f"https://github.com/{repository}"
+    upstream_notices = "".join(
+        f"# Upstream: {source.get('homepage', source['url'])} "
+        f"({source.get('license', 'see source')}; block_policy={source.get('block_policy', 'all')})\n"
+        for source in sources)
     header = ("# home-adblock-rules — generated; do not edit\n"
               "# SPDX-License-Identifier: GPL-3.0-only\n"
               f"# Project / source code: {repo_url}\n"
-              "# Upstream: TG-Twilight/AWAvenue-Ads-Rule (GPLv3)\n"
-              "# Upstream: 217heidai/adblockfilters (GPLv3)\n"
-              "# Upstream: abclq/home-dns-adblock (MIT)\n"
+              f"{upstream_notices}"
               "# See sources/ for original inputs, notices and licenses.\n")
     report = {"schema_version": 2, "mihomo_allow_mode": "compiled",
               "optimization": {"clash_before_compaction": before_compaction,
@@ -289,7 +291,7 @@ rules:
         report["output_sha256"] = {name: hashlib.sha256((stage / name).read_bytes()).hexdigest()
                                    for name in ["clash.yaml", "clash-allow.yaml", "adguard.txt"]}
         (stage / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        audit = ["# 规则来源核对\n", "每个文件固定到构建时的上游提交。SHA-256 对原始字节计算，可自行下载复核。新增与独有数量按完全相同的规范化规则统计，不代表新增域名覆盖范围。\n"]
+        audit = ["# 规则来源核对\n", "GitHub 来源固定到上游提交；其他来源保存本次原文快照与 SHA-256，不代表可变地址始终提供相同内容。新增与独有数量按完全相同的规范化规则统计，不代表新增域名覆盖范围。\n"]
         audit.append(f"Mihomo 移除 {len(compact_decisions)} 条被已有后缀覆盖的冗余规则；原文归属保存在 rules.jsonl.gz，覆盖关系见 decisions.json。\n")
         for entry in reports:
             audit.extend([f"## {entry.get('name', entry['id'])}\n", f"- 项目：{entry.get('homepage', entry['url'])}",
@@ -314,12 +316,17 @@ rules:
         (stage / "sources").mkdir()
         for source, data in zip(sources, raw_sources):
             (stage / "sources" / (source["id"] + ".txt")).write_bytes(data)
-        for source_file in ["LICENSE", "NOTICE.md", "licenses/AWAvenue-LICENSE", "licenses/217heidai-LICENSE", "licenses/home-dns-adblock-LICENSE", "config/sources.json", "config/blocklist.txt", "config/allowlist.txt", "scripts/build.py"]:
+        for source_file in ["LICENSE", "README.md", "licenses/AWAvenue-LICENSE", "licenses/home-dns-adblock-LICENSE", "config/sources.json", "config/blocklist.txt", "config/allowlist.txt", "scripts/build.py"]:
             destination = stage / "sources" / source_file
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root / source_file, destination)
         for folder, pattern in [('scripts', '*.py'), ('config', '*.json'), ('tests', '*.json')]:
             for source_file in sorted((root / folder).rglob(pattern)):
+                destination = stage / 'sources' / source_file.relative_to(root)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source_file, destination)
+        for source_file in sorted((root / 'licenses').rglob('*')):
+            if source_file.is_file():
                 destination = stage / 'sources' / source_file.relative_to(root)
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source_file, destination)

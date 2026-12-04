@@ -1,42 +1,39 @@
 # Home-Adblock-Rules
 
-> **自用声明与免责说明**
+面向家庭网络的广告过滤规则，重点覆盖红果、抖音、番茄小说等国内 App。按过滤内核选择订阅，同一内核可以在手机、电脑或路由器上使用。
+
+## 免责声明
+
+> 本项目供个人及家庭使用，规则按现状提供。维护者不保证持续更新、过滤效果或软件兼容性。广告与正片共用同一域名、广告已经缓存，或流量绕过过滤时，拦截效果会受限。规则可能漏拦或误拦，影响登录、图片加载、播放等功能。使用前请备份配置，发现异常时可先停用规则并对照确认。
 >
-> 本项目为个人维护、供家庭网络使用的去广告规则，按现状提供，不承诺持续维护、拦截效果或兼容所有软件。规则可能漏拦、误拦或影响正常服务，请自行判断、备份配置并承担使用风险。维护者在适用法律允许的范围内不对使用本项目造成的损失负责。
->
-> 本项目不是上游官方订阅，合并规则的来源、版权及许可归原作者所有，使用和再分发须遵守对应许可。
+> 在适用法律允许的范围内，维护者不对因使用或无法使用本项目所产生的损失承担责任。使用、修改或再分发时，请遵守各上游适用的许可条款。
 
-面向家庭网络，重点维护红果、抖音、番茄小说等常用 App 场景。以秋风和 Home DNS 为基础，结合明确依据筛选补充规则，保留来源、白名单和版本记录，输出 Mihomo 与 AdGuard DNS 格式。**按内核选择订阅，同一内核不区分设备型号。**
+## 订阅
 
-当前调整仍在本地：线上地址继续提供此前的全量合集，尚未切换为下述精选策略。真实 App 效果待验证；自动内核测试只证明规则匹配，不保证广告消失或所有业务正常。
+| 内核  | 地址 |
+| --- | --- |
+| Mihomo / Clash Meta | <https://raw.githubusercontent.com/MaoLikeQvQ/Home-Adblock-Rules/candidate/clash.yaml> |
+| AdGuard Home  | <https://raw.githubusercontent.com/MaoLikeQvQ/Home-Adblock-Rules/dist/adguard.txt> |
 
-## 订阅地址
+### Mihomo / Clash Meta
 
-| 内核 / 过滤引擎 | 内容 | 地址 |
+将 [配置片段](https://raw.githubusercontent.com/MaoLikeQvQ/Home-Adblock-Rules/candidate/mihomo.pinned.yaml) 合并到已有 Mihomo 配置。自行配置时，将订阅添加为 `behavior: classical`、`format: yaml` 的规则提供者，并将 `RULE-SET,home-adblock,REJECT` 放在宽泛分流规则和 `MATCH` 之前。
+
+候选规则已经处理放行例外，只需添加一个规则提供者。放行流量继续按现有配置分流。使用旧版双提供者配置时，请保留原配套白名单，直到切换到新版配置片段。
+
+### AdGuard Home
+
+打开「过滤器 → DNS 封锁清单」，将订阅地址添加为自定义列表。拦截和放行例外在同一个文件中。
+
+## 规则来源与许可
+
+| 上游 | 当前源码配置 | 许可原文 |
 | --- | --- | --- |
-| Mihomo / Clash Meta | 单订阅候选，Classical YAML，已处理白名单 | https://raw.githubusercontent.com/MaoLikeQvQ/Home-Adblock-Rules/candidate/clash.yaml |
-| AdGuard Home / AdGuard DNS 过滤引擎 | DNS 过滤规则，已含放行例外 | https://raw.githubusercontent.com/MaoLikeQvQ/Home-Adblock-Rules/dist/adguard.txt |
+| [AWAvenue 秋风](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) | 分别读取 Mihomo 和 AdGuard 原生规则，提供基础覆盖 | [GPLv3](licenses/AWAvenue-LICENSE) |
+| [Home DNS Adblock](https://github.com/abclq/home-dns-adblock) | 读取 `dist/adguard-dns.txt` 精选，按原有后缀范围匹配 | [MIT，Copyright (c) 2026 abclq](licenses/home-dns-adblock-LICENSE) |
+| [HaGeZi PRO mini](https://github.com/hagezi/dns-blocklists) | 补充来源，拦截条目逐条审核后收录 | [GPLv3](licenses/HaGeZi-LICENSE) |
+| [OISD small](https://oisd.nl/) | 通过 Basic 地址读取 small 列表，拦截条目逐条审核后收录 | [GPLv3](licenses/OISD-LICENSE) |
 
-**Mihomo / Clash Meta：**只添加一个提供者，选择 `behavior: classical`、`format: yaml`，使用 `RULE-SET,home-adblock,REJECT`。参考 [候选配置片段](https://raw.githubusercontent.com/MaoLikeQvQ/Home-Adblock-Rules/candidate/mihomo.pinned.yaml)，放在广泛匹配规则和 `MATCH` 前面。白名单已在构建时处理，无需另配白名单订阅；放行流量继续走原有分流。
+构建脚本采用 MIT 许可，合并规则按 GPL-3.0-only 发布，并保留上游版权、署名及原有许可声明。第三方贡献按各自许可使用和再分发。源码许可见 [LICENSE](LICENSE)。
 
-**AdGuard：**将 `adguard.txt` 地址添加到自定义 DNS 封锁清单，只需这一条订阅。
-
-这些是规则订阅，不含代理节点。未验证其他内核的兼容性。Mihomo 单订阅新版目前在 `candidate` 待审核；`dist` 尚未迁移，已有稳定版仍需原配套白名单，不能只删除旧配置中的白名单提供者。每 8 小时自动构建候选，审核后再更新稳定版，构建状态见 [GitHub Actions](https://github.com/MaoLikeQvQ/Home-Adblock-Rules/actions/workflows/update.yml)。
-
-## 规则来源
-
-- [AWAvenue 秋风](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)：Clash Classical 与 AdGuard DNS 原生文件。[官网订阅页](https://awavenue.top/Sub.html?tool=clashClassical) 属于同一来源。
-- [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)：`dist` 分支的 `adblockdns.txt`，作为补充候选来源；拦截条目经审核清单选入，原生放行例外保留。
-- [abclq/home-dns-adblock](https://github.com/abclq/home-dns-adblock)：`main` 分支的 `dist/adguard-dns-full.txt`。
-
-构建固定上游版本、保留放行例外、按原有匹配范围合并去重，并保存来源快照及哈希。完整配置见 `config/sources.json`。
-
-默认结果不追求收录数量：秋风与 Home DNS 提供基础覆盖；217heidai 的补充拦截必须在 `config/reviewed-rules.json` 中记录适用 App、原因、依据和审核日期。当前清单为空，没有预先批准的补充条目。缩小范围可能减少通用广告与追踪拦截，不宣称效果等同全量版。
-
-项目与上游的差异通过同一组固定域名、相同内核的对比记录，不以来源数量或条数证明更有效。真实登录、播放、直播和广告场景仍需单独验证。
-
-## 项目维护
-
-[维护说明](docs/maintenance.md) · [开发说明](docs/development.md) · [保护策略](docs/protection.md)
-
-源码采用 [MIT](LICENSE)；合并规则按 GPL-3.0-only 发布，并保留 Home DNS 的 MIT 版权声明。详见 [NOTICE.md](NOTICE.md) 和 `licenses/`。
+本项目维护订阅的合并、去重和格式转换。各版本的实际收录范围以发布产物为准，随版的 `SOURCES.md` 记录实际来源与快照。`sources/` 保存上游原文和许可。

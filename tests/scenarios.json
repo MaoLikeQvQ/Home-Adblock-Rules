@@ -17,7 +17,7 @@
       "reason": "广告接口"
     },
     {
-      "id": "upstream-allow",
+      "id": "local-adjust-allow",
       "host": "app.adjust.com",
       "expected": "pass",
       "targets": [
@@ -29,7 +29,7 @@
         "A",
         "AAAA"
       ],
-      "reason": "原生放行"
+      "reason": "本地精确放行，保留既有匹配预期"
     },
     {
       "id": "protected-gecko",

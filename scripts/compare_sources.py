@@ -30,14 +30,21 @@ def reference(source, snapshot, directory):
     data = snapshot.read_bytes()
     if digest(data) != source['sha256']:
         raise ValueError('reference source hash mismatch: ' + source['id'])
-    blocked, allowed = parse_adguard(data.decode('utf-8-sig'))
+    text = data.decode('utf-8-sig')
+    blocked, allowed = parse_adguard(text)
     clash, _ = compile_allowlist(adguard_to_classical(blocked), adguard_to_classical(allowed))
     directory.mkdir()
     # Exact DNS input, with no project protection or local rules applied.
     (directory / 'adguard.txt').write_bytes(data)
     (directory / 'clash.yaml').write_text(yaml_payload(clash, '# Converted DNS comparison only\n'))
     counts = {'clash_block': len(clash), 'adguard_block': len(blocked), 'adguard_allow': len(allowed)}
-    (directory / 'report.json').write_text(json.dumps({'counts': counts}))
+    # AdGuard Home v1.0.0 includes supported ABP headers in filter metadata,
+    # although they are not matching rules. Preserve the original input bytes.
+    headers = sum(line.strip() in {'[Adblock Plus]', '[Adblock Plus 2.0]'}
+                  for line in text.splitlines())
+    (directory / 'report.json').write_text(json.dumps({
+        'counts': counts,
+        'adguard_filter_rules_count': len(blocked) + len(allowed) + headers}))
     return counts
 
 
@@ -53,7 +60,13 @@ def compare(candidate, cache):
     pins = json.loads(config_path.read_text())['engines'].get(selected_platform)
     if not pins or set(pins) != {'mihomo', 'adguard'}:
         raise ValueError('comparison platform has no pinned engines')
-    sources = {source['id']: source for source in report['sources']}
+    # Compare complete native inputs, including blocks withheld by admission.
+    # DNS-only sources may contain patterns that cannot become Clash rules.
+    sources = [source for source in report['sources']
+               if source['format'] == 'adguard' and
+               {'clash', 'adguard'} <= set(source['targets'])]
+    if not sources:
+        raise ValueError('comparison requires a native DNS source targeting both clash and adguard')
     result = {'schema_version': 1, 'status': 'complete', 'platform': selected_platform,
               'scope': 'controlled-rule-matching; not real App acceptance or a general effectiveness ranking',
               'reference_format': 'native AdGuard DNS; Mihomo converted from that same DNS list',
@@ -63,13 +76,15 @@ def compare(candidate, cache):
     with tempfile.TemporaryDirectory(prefix='adblock-comparison-') as temporary:
         work = Path(temporary)
         variants = {'project': candidate}
-        for source_id in ['home-dns', 'heidai-dns']:
-            source = sources[source_id]
+        for source in sources:
+            source_id = source['id']
+            if source_id == 'project':
+                raise ValueError('comparison source id is reserved: project')
             directory = work / source_id
             reference(source, candidate / source['snapshot'], directory)
             variants[source_id] = directory
             result['references'][source_id] = {key: source.get(key) for key in
-                                               ['resolved_url', 'upstream_commit', 'sha256']}
+                                               ['resolved_url', 'upstream_commit', 'sha256', 'block_policy']}
         binaries = {name: install_engine(spec, cache, name)[0] for name, spec in pins.items()}
         with serve(socketserver.ThreadingUDPServer(('127.0.0.1', 0), DNSHandler)) as dns_port:
             for name, directory in variants.items():

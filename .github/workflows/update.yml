@@ -11,7 +11,7 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'LICENSE'
-      - 'NOTICE.md'
+      - 'README.md'
       - 'licenses/**'
       - '.github/workflows/update.yml'
   pull_request:
@@ -33,6 +33,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Regression tests
+        id: regression
         run: python -m unittest discover -s tests -v
       - name: Read stable baseline
         id: baseline
@@ -51,10 +52,12 @@ jobs:
             exit 1
           fi
       - name: Build immutable upstream inputs
+        id: inputs
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/build.py
       - name: Analyze policy and stable changes
+        id: validation
         shell: bash
         run: |
           set -euo pipefail
@@ -64,17 +67,21 @@ jobs:
             exit "$validation_status"
           fi
       - name: Real Mihomo and AdGuard tests
+        id: engines
         run: python scripts/smoke_engines.py --candidate dist
       - name: Compare fixed upstream snapshots
+        id: comparison
         run: python scripts/compare_sources.py --candidate dist --output .reports/source-comparison.json
       - name: Seal candidate
+        id: seal
         env:
           STABLE_BASELINE_COMMIT: ${{ steps.baseline.outputs.commit }}
         run: python scripts/validate.py --candidate dist --seal --baseline-commit "$STABLE_BASELINE_COMMIT"
       - name: Save validation summary
         if: always()
-        run: |
-          if [ -f dist/VALIDATION.md ]; then cat dist/VALIDATION.md >> "$GITHUB_STEP_SUMMARY"; fi
+        env:
+          WORKFLOW_STEPS: ${{ toJSON(steps) }}
+        run: python scripts/summarize.py --candidate dist >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

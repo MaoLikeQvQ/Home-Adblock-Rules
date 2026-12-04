@@ -27,23 +27,9 @@
       "block_policy": "all"
     },
     {
-      "id": "heidai-dns",
-      "name": "217heidai AdBlock DNS Filters",
-      "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdns.txt",
-      "homepage": "https://github.com/217heidai/adblockfilters",
-      "license": "GPL-3.0",
-      "format": "adguard",
-      "targets": [
-        "clash",
-        "adguard"
-      ],
-      "min_rules": 10000,
-      "block_policy": "reviewed"
-    },
-    {
       "id": "home-dns",
-      "name": "abclq Home DNS Adblock（精确规则 + 上游全量）",
-      "url": "https://raw.githubusercontent.com/abclq/home-dns-adblock/main/dist/adguard-dns-full.txt",
+      "name": "abclq Home DNS Adblock（自维护精选）",
+      "url": "https://raw.githubusercontent.com/abclq/home-dns-adblock/main/dist/adguard-dns.txt",
       "homepage": "https://github.com/abclq/home-dns-adblock",
       "license": "MIT",
       "format": "adguard",
@@ -51,8 +37,36 @@
         "clash",
         "adguard"
       ],
-      "min_rules": 500,
+      "min_rules": 50,
       "block_policy": "all"
+    },
+    {
+      "id": "hagezi-dns",
+      "name": "HaGeZi Multi PRO mini",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.mini.txt",
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "license": "GPL-3.0",
+      "format": "adguard",
+      "targets": [
+        "clash",
+        "adguard"
+      ],
+      "min_rules": 50000,
+      "block_policy": "reviewed"
+    },
+    {
+      "id": "oisd-dns",
+      "name": "OISD small（Basic 地址）",
+      "url": "https://abp.oisd.nl/basic/",
+      "homepage": "https://oisd.nl",
+      "license": "GPL-3.0",
+      "format": "adguard",
+      "targets": [
+        "clash",
+        "adguard"
+      ],
+      "min_rules": 30000,
+      "block_policy": "reviewed"
     }
   ]
 }

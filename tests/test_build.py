@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 import tempfile
@@ -26,6 +27,15 @@ payload:
         blocked, allowed = parse_adguard("! notice\n||example.com^\n@@||api.example.com^\n|exact.example.org^\n")
         self.assertEqual(adguard_to_classical(allowed), {"DOMAIN-SUFFIX,api.example.com"})
         self.assertEqual(adguard_to_classical(blocked), {"DOMAIN-SUFFIX,example.com", "DOMAIN,exact.example.org"})
+
+    def test_dns_list_headers_preserve_rules_and_exceptions(self):
+        for header in ['[Adblock Plus]', '[Adblock Plus 2.0]']:
+            with self.subTest(header=header):
+                blocked, allowed = parse_adguard(header + '\n||ads.example.com^\n@@|api.example.com^\n')
+                self.assertEqual(blocked, {'||ads.example.com^'})
+                self.assertEqual(allowed, {'|api.example.com^'})
+        with self.assertRaises(ValueError):
+            parse_adguard('[Adblock Plus unsupported]\n||example.com^\n')
 
     def test_classical_exact_is_not_widened(self):
         rules, omitted = classical_to_adguard({"DOMAIN,ads.example.com", "DOMAIN-SUFFIX,example.net", "IP-CIDR,192.0.2.1/32"})
@@ -94,7 +104,7 @@ class BuildTests(unittest.TestCase):
         (self.root / "config/sources.json").write_text(json.dumps({"sources": sources}))
         (self.root / "config/blocklist.txt").write_text("DOMAIN,local.example.org\n")
         (self.root / "config/allowlist.txt").write_text("DOMAIN,local.example.org\nDOMAIN-SUFFIX,custom.example.com\n")
-        for name in ["LICENSE", "NOTICE.md", "scripts/build.py", "licenses/AWAvenue-LICENSE", "licenses/217heidai-LICENSE", "licenses/home-dns-adblock-LICENSE"]:
+        for name in ["LICENSE", "README.md", "scripts/build.py", "licenses/AWAvenue-LICENSE", "licenses/home-dns-adblock-LICENSE"]:
             (self.root / name).write_text("fixture\n")
         self.source = self.inputs / "test.txt"
         self.source.write_text("||example.com^\n||other.example.net^\n||example.com^\n@@||api.example.com^\n")
@@ -123,6 +133,14 @@ class BuildTests(unittest.TestCase):
         snapshot = {p.relative_to(self.output): p.read_bytes() for p in self.output.rglob("*") if p.is_file()}
         self.generate()
         self.assertEqual(snapshot, {p.relative_to(self.output): p.read_bytes() for p in self.output.rglob("*") if p.is_file()})
+
+    def test_new_source_licenses_and_actual_attribution_are_in_snapshot(self):
+        (self.root / 'licenses/Additional-LICENSE').write_text('additional upstream license\n')
+        self.generate()
+        self.assertEqual((self.output / 'sources/licenses/Additional-LICENSE').read_text(),
+                         'additional upstream license\n')
+        header = (self.output / 'adguard.txt').read_text()
+        self.assertIn('! Upstream: https://example.com/list (see source; block_policy=all)', header)
 
     def test_failure_preserves_previous_outputs(self):
         self.generate()
@@ -190,12 +208,34 @@ class BuildTests(unittest.TestCase):
         build(self.root, self.output, "owner/repo", self.output / "sources")
         self.assertEqual(previous, {p.relative_to(self.output): p.read_bytes() for p in self.output.rglob("*") if p.is_file()})
 
-    def test_home_dns_is_a_required_full_source(self):
+    def test_direct_sources_use_curated_home_and_reviewed_supplements(self):
         root = Path(__file__).resolve().parents[1]
         sources = json.loads((root / "config/sources.json").read_text())["sources"]
         source = next(item for item in sources if item["id"] == "home-dns")
         self.assertEqual(source["targets"], ["clash", "adguard"])
-        self.assertTrue(source["url"].endswith("/dist/adguard-dns-full.txt"))
+        self.assertTrue(source["url"].endswith("/dist/adguard-dns.txt"))
+        self.assertEqual(source['block_policy'], 'all')
+        self.assertLessEqual(source['min_rules'], 75)
+        by_id = {item['id']: item for item in sources}
+        self.assertTrue(by_id['hagezi-dns']['url'].endswith('/adblock/pro.mini.txt'))
+        self.assertEqual(by_id['oisd-dns']['url'], 'https://abp.oisd.nl/basic/')
+        for source_id in ['hagezi-dns', 'oisd-dns']:
+            self.assertEqual(by_id[source_id]['block_policy'], 'reviewed')
+            self.assertEqual(by_id[source_id]['targets'], ['clash', 'adguard'])
+
+    def test_local_adjust_allowance_is_exact(self):
+        root = Path(__file__).resolve().parents[1]
+        (self.root / 'config/allowlist.txt').write_bytes((root / 'config/allowlist.txt').read_bytes())
+        self.source.write_text('||adjust.com^\n||other.example.net^\n')
+        self.generate()
+        dns = (self.output / 'adguard.txt').read_text()
+        self.assertIn('\n@@|app.adjust.com^\n', dns)
+        self.assertNotIn('\n@@||app.adjust.com^\n', dns)
+        self.assertNotIn('\n@@||go.adjust.com^\n', dns)
+        clash = parse_classical((self.output / 'clash.yaml').read_text(), compiled=True)
+        adjust = next(rule for rule in clash if 'DOMAIN-SUFFIX,adjust.com' in rule)
+        self.assertIn('(DOMAIN,app.adjust.com)', adjust)
+        self.assertNotIn('(DOMAIN-SUFFIX,app.adjust.com)', adjust)
 
     def reviewed_source(self, records):
         path = self.root / 'config/sources.json'
@@ -224,6 +264,18 @@ class BuildTests(unittest.TestCase):
         self.assertEqual((self.output / 'sources/test.txt').read_bytes(), self.source.read_bytes())
         self.assertIn('config/reviewed-rules.json', [str(p.relative_to(self.output / 'sources'))
                                                    for p in (self.output / 'sources').rglob('*.json')])
+
+    def test_reviewed_header_source_is_indexed_without_admitting_blocks(self):
+        self.reviewed_source([])
+        self.source.write_text('[Adblock Plus]\n||example.com^\n||other.example.net^\n@@||api.example.com^\n')
+        self.generate()
+        with gzip.open(self.output / 'rules.jsonl.gz', 'rt') as handle:
+            records = [json.loads(line) for line in handle]
+        original = next(record for record in records
+                        if record['target'] == 'adguard' and record['rule'] == '||example.com^')
+        self.assertEqual(original['origins'][0]['line'], 2)
+        self.assertIn('@@||api.example.com^', (self.output / 'adguard.txt').read_text())
+        self.assertNotIn('\n||example.com^\n', (self.output / 'adguard.txt').read_text())
 
     def test_reviewed_admission_keeps_native_scope_and_evidence(self):
         record = self.admission()
