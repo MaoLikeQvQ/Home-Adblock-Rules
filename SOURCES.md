@@ -108,13 +108,13 @@ DOMAIN-SUFFIX,aeventlog.beacon.qq.com
 ## HaGeZi Multi PRO mini
 
 - 项目：https://github.com/hagezi/dns-blocklists
-- 实际下载：https://raw.githubusercontent.com/hagezi/dns-blocklists/37cf8049b237e8fe97ad73a2418513e37f318b7e/adblock/pro.mini.txt
+- 实际下载：https://raw.githubusercontent.com/hagezi/dns-blocklists/b24c13a42c2f734bfc641920bbc69f69f3a2ff7b/adblock/pro.mini.txt
 - 原始快照：[sources/hagezi-dns.txt](sources/hagezi-dns.txt)
-- 上游提交：`37cf8049b237e8fe97ad73a2418513e37f318b7e`
-- SHA-256：`9c9acf715659f750c8d60967587a646dea79f8b65891858ee0bc47b3a195a229`
-- Git Blob SHA-1：`e4cf4441b486a1cbe47acbab85fddc587d9e742c`
-- 解析结果：拦截 98753 条，放行 0 条。
-- 收录策略：reviewed；选入 0 条，未收录 98753 条；原生放行例外全部保留。
+- 上游提交：`b24c13a42c2f734bfc641920bbc69f69f3a2ff7b`
+- SHA-256：`b97a23d79da3a2c3afd3222f59a355fa2595f09cf525f49494f01329d73d0add`
+- Git Blob SHA-1：`3559a130ac817f02ae878f8e00a62d8960bffbdd`
+- 解析结果：拦截 109772 条，放行 0 条。
+- 收录策略：reviewed；选入 0 条，未收录 109772 条；原生放行例外全部保留。
 - clash：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 - adguard：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 
