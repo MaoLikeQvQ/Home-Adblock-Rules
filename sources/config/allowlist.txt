@@ -2,3 +2,6 @@
 # DOMAIN,api.example.com
 # DOMAIN-SUFFIX,example.com
 # 不支持 IP 或关键字白名单；遇到此类输入会报错。
+
+# 保留既有内核回归场景，只放行这一主机名。
+DOMAIN,app.adjust.com

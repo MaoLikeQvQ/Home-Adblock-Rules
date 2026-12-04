@@ -1,6 +1,8 @@
 # 规则来源核对
 
-每个文件固定到构建时的上游提交。SHA-256 对原始字节计算，可自行下载复核。新增与独有数量按完全相同的规范化规则统计，不代表新增域名覆盖范围。
+GitHub 来源固定到上游提交；其他来源保存本次原文快照与 SHA-256，不代表可变地址始终提供相同内容。新增与独有数量按完全相同的规范化规则统计，不代表新增域名覆盖范围。
+
+Mihomo 移除 50 条被已有后缀覆盖的冗余规则；原文归属保存在 rules.jsonl.gz，覆盖关系见 decisions.json。
 
 ## AWAvenue 秋风广告规则（Clash Classical）
 
@@ -11,7 +13,8 @@
 - SHA-256：`eadaa338c709ccc89ede120e36fd330a4f8cc9f4e1ac3f3a4dd981159fdbff52`
 - Git Blob SHA-1：`06a2bba2627b7f997e7c6cebe15ef8fd0f3edc3a`
 - 解析结果：拦截 997 条，放行 0 条。
-- clash：按来源顺序新增 997 条；与之前来源重复 0 条；最终保留 996 条；该来源独有 984 条。
+- 收录策略：all；选入 997 条，未收录 0 条；原生放行例外全部保留。
+- clash：按来源顺序新增 997 条；与之前来源重复 0 条；最终保留 948 条；该来源独有 948 条。
 
 独有规则示例：
 
@@ -38,7 +41,8 @@ DOMAIN,ad-cdn.qingting.fm
 - SHA-256：`a49cc55c3f4e446b0cbb486914c231317261b93be3d8f1b38bb45d3a85f3ee5c`
 - Git Blob SHA-1：`b1bcc77e0c3e3e718e68558abdce383a941229a9`
 - 解析结果：拦截 981 条，放行 0 条。
-- adguard：按来源顺序新增 981 条；与之前来源重复 0 条；最终保留 980 条；该来源独有 5 条。
+- 收录策略：all；选入 981 条，未收录 0 条；原生放行例外全部保留。
+- adguard：按来源顺序新增 981 条；与之前来源重复 0 条；最终保留 980 条；该来源独有 964 条。
 
 独有规则示例：
 
@@ -47,81 +51,43 @@ DOMAIN,ad-cdn.qingting.fm
 *-ad.video.yximgs.com*
 *-ad.wtzw.com*
 *-be-pack-sign.pglstatp-toutiao.com*
-||proxy.advp.apple.com^
+||1500020991.vodplayer.wxamedia.com^
+||1500022744.vodplayer.wxamedia.com^
+||1500026601.vodplayer.wxamedia.com^
+||1rtb.com^
+||8le8le.com^
+||8rn1y79f02-1.algolianet.com^
 ```
 
 
-## 217heidai AdBlock DNS Filters
-
-- 项目：https://github.com/217heidai/adblockfilters
-- 实际下载：https://raw.githubusercontent.com/217heidai/adblockfilters/e338bef13b85abbe234366bf2d85bfe9a5a1b6b8/adblockdns.txt
-- 原始快照：[sources/heidai-dns.txt](sources/heidai-dns.txt)
-- 上游提交：`e338bef13b85abbe234366bf2d85bfe9a5a1b6b8`
-- SHA-256：`890d64094db94d4a60f5eaa860b8e8370744924565c02c5587477ecea6a6ed29`
-- Git Blob SHA-1：`7bb447fb2857c68cdc58b3a8d269a534e4a984cf`
-- 解析结果：拦截 258213 条，放行 199 条。
-- clash：按来源顺序新增 258204 条；与之前来源重复 9 条；最终保留 258179 条；该来源独有 257552 条。
-
-独有规则示例：
-
-```text
-DOMAIN-SUFFIX,0--d.com
-DOMAIN-SUFFIX,0-0.fr
-DOMAIN-SUFFIX,0-02.net
-DOMAIN-SUFFIX,0-btc.com
-DOMAIN-SUFFIX,0-energy.com
-DOMAIN-SUFFIX,0-tox.com
-DOMAIN-SUFFIX,0.avmarket.rs
-DOMAIN-SUFFIX,0.myikas.com
-DOMAIN-SUFFIX,0.net.easyjet.com
-DOMAIN-SUFFIX,0.nextyourcontent.com
-```
-
-- adguard：按来源顺序新增 257601 条；与之前来源重复 612 条；最终保留 258180 条；该来源独有 257537 条。
-
-独有规则示例：
-
-```text
-||0--d.com^
-||0-0.fr^
-||0-02.net^
-||0-btc.com^
-||0-energy.com^
-||0-tox.com^
-||0.avmarket.rs^
-||0.myikas.com^
-||0.net.easyjet.com^
-||0.nextyourcontent.com^
-```
-
-
-## abclq Home DNS Adblock（精确规则 + 上游全量）
+## abclq Home DNS Adblock（自维护精选）
 
 - 项目：https://github.com/abclq/home-dns-adblock
-- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/d6f4634890fd981d9e7b06d7b1624c1e235285a4/dist/adguard-dns-full.txt
+- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/3acd4a71b6867a6ac5896deddc302cec37bfa7ca/dist/adguard-dns.txt
 - 原始快照：[sources/home-dns.txt](sources/home-dns.txt)
-- 上游提交：`d6f4634890fd981d9e7b06d7b1624c1e235285a4`
-- SHA-256：`0b6ae85ea6a6270b371d217f297679c862ed5f31a5456aaf434b235f5b50cbd2`
-- Git Blob SHA-1：`3aafdf4ff9b118fd803500a081a6b3f8c242e86c`
-- 解析结果：拦截 1018 条，放行 0 条。
-- clash：按来源顺序新增 388 条；与之前来源重复 630 条；最终保留 1018 条；该来源独有 388 条。
+- 上游提交：`3acd4a71b6867a6ac5896deddc302cec37bfa7ca`
+- SHA-256：`8e81e96548a64fda891fd24061ebdf8595629a158e5a55dacb4700c4fc225a21`
+- Git Blob SHA-1：`2097672073d3ab067f51862fb6bf6b09294a2244`
+- 解析结果：拦截 75 条，放行 0 条。
+- 收录策略：all；选入 75 条，未收录 0 条；原生放行例外全部保留。
+- clash：按来源顺序新增 75 条；与之前来源重复 0 条；最终保留 73 条；该来源独有 73 条。
 
 独有规则示例：
 
 ```text
-DOMAIN-SUFFIX,a0.app.xiaomi.com
-DOMAIN-SUFFIX,aaid.umeng.com
 DOMAIN-SUFFIX,activity-ag.awemeughun.com
-DOMAIN-SUFFIX,ad.doubleclick.net
-DOMAIN-SUFFIX,ad.hpplay.cn
-DOMAIN-SUFFIX,ad.player.baidu.com
-DOMAIN-SUFFIX,ad.shenshiads.com
-DOMAIN-SUFFIX,adc.hpplay.cn
-DOMAIN-SUFFIX,adcdn.hpplay.cn
-DOMAIN-SUFFIX,adclick.g.doubleclick.net
+DOMAIN-SUFFIX,ad.toutiao.com
+DOMAIN-SUFFIX,ads-vp5.xhscdn.com
+DOMAIN-SUFFIX,ads3-normal-hl.zijieapi.com
+DOMAIN-SUFFIX,ads3-normal-lf.zijieapi.com
+DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com
+DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com
+DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com
+DOMAIN-SUFFIX,ads5-normal-lq.zijieapi.com
+DOMAIN-SUFFIX,aeventlog.beacon.qq.com
 ```
 
-- adguard：按来源顺序新增 27 条；与之前来源重复 991 条；最终保留 1018 条；该来源独有 27 条。
+- adguard：按来源顺序新增 59 条；与之前来源重复 16 条；最终保留 75 条；该来源独有 59 条。
 
 独有规则示例：
 
@@ -129,13 +95,39 @@ DOMAIN-SUFFIX,adclick.g.doubleclick.net
 ||activity-ag.awemeughun.com^
 ||aeventlog.beacon.qq.com^
 ||api.iegadp.qq.com^
+||apm-native.xiaohongshu.com^
 ||comfylink.com^
 ||dig.bdurl.net^
 ||dns.alidns.com^
 ||doh.pub^
 ||jomoxc.com^
 ||l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com^
-||log5-applog-lf.fqnovel.com^
 ```
 
+
+## HaGeZi Multi PRO mini
+
+- 项目：https://github.com/hagezi/dns-blocklists
+- 实际下载：https://raw.githubusercontent.com/hagezi/dns-blocklists/37cf8049b237e8fe97ad73a2418513e37f318b7e/adblock/pro.mini.txt
+- 原始快照：[sources/hagezi-dns.txt](sources/hagezi-dns.txt)
+- 上游提交：`37cf8049b237e8fe97ad73a2418513e37f318b7e`
+- SHA-256：`9c9acf715659f750c8d60967587a646dea79f8b65891858ee0bc47b3a195a229`
+- Git Blob SHA-1：`e4cf4441b486a1cbe47acbab85fddc587d9e742c`
+- 解析结果：拦截 98753 条，放行 0 条。
+- 收录策略：reviewed；选入 0 条，未收录 98753 条；原生放行例外全部保留。
+- clash：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
+- adguard：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
+
+## OISD small（Basic 地址）
+
+- 项目：https://oisd.nl
+- 实际下载：https://abp.oisd.nl/basic/
+- 原始快照：[sources/oisd-dns.txt](sources/oisd-dns.txt)
+- 上游提交：`未固定：离线输入或非 GitHub 来源`
+- SHA-256：`1cb84819f97eb81b1377a99175d6a153f14d76f428194c3c3d41aa750b874310`
+- Git Blob SHA-1：`c2aeaefa2b94bb6846c4d30bb308eed74300a64c`
+- 解析结果：拦截 64000 条，放行 0 条。
+- 收录策略：reviewed；选入 0 条，未收录 64000 条；原生放行例外全部保留。
+- clash：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
+- adguard：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 

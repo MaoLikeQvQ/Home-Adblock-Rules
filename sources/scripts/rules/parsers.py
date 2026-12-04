@@ -73,7 +73,7 @@ def parse_adguard(text: str) -> tuple[set[str], set[str]]:
     blocked, allowed = set(), set()
     for number, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
-        if not line or line.startswith(("!", "#")) or line == "[Adblock Plus 2.0]":
+        if not line or line.startswith(("!", "#")) or line in {"[Adblock Plus]", "[Adblock Plus 2.0]"}:
             continue
         exception = line.startswith("@@")
         body = line[2:] if exception else line

@@ -10,7 +10,7 @@ import subprocess
 if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.rules.parsers import parse_classical, parse_adguard
-from scripts.rules.protection import rule_spec, contains
+from scripts.rules.protection import rule_spec
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -68,6 +68,20 @@ def validate(candidate, baseline, config_path):
             if target.endswith('allow') and (added or removed):
                 findings.append({'id': 'allow-change-' + target, 'reason': 'Allow scope changed'})
             if target.endswith('block'):
+                if (len(added) / max(len(previous[target]), 1) > config['added_ratio'] or
+                        len(removed) / max(len(previous[target]), 1) > config['removed_ratio']):
+                    findings.append({'id': 'output-volume-' + target, 'reason': 'Published block coverage changed beyond threshold',
+                                     'added': len(added), 'removed': len(removed), 'previous': len(previous[target])})
+                # Index removed scopes once: a suffix broadens an old exact
+                # rule at the same name, or any strictly narrower descendant.
+                broader_names = set()
+                target_format = 'clash' if target.startswith('clash') else 'adguard'
+                for old in removed:
+                    old_shape = rule_spec(target_format, old)
+                    if old_shape:
+                        labels = old_shape['domain'].split('.')
+                        first = 0 if old_shape['scope'] == 'exact' else 1
+                        broader_names.update('.'.join(labels[i:]) for i in range(first, len(labels)))
                 for rule in added:
                     if rule.startswith(('DOMAIN-KEYWORD,', 'IP-CIDR', '*', 'AND,')):
                         findings.append({'id': 'broad-' + digest((target + rule).encode())[:16],
@@ -75,8 +89,7 @@ def validate(candidate, baseline, config_path):
                     target_format = 'clash' if target.startswith('clash') else 'adguard'
                     shape = rule_spec(target_format, rule)
                     if shape and shape['scope'] == 'suffix':
-                        previous_shapes = [rule_spec(target_format, old) for old in removed]
-                        if any(old and contains(shape, old) and old != shape for old in previous_shapes):
+                        if shape['domain'] in broader_names:
                             findings.append({'id': 'scope-' + digest(rule.encode())[:16],
                                              'rule': rule, 'reason': 'Broader suffix replaced exact/subdomain'})
         old_sources = {s['id']: s for s in previous_report['sources']}
@@ -86,6 +99,8 @@ def validate(candidate, baseline, config_path):
             old = old_sources.get(source['id'])
             if old is None:
                 continue
+            if old.get('block_policy', 'all') != source.get('block_policy', 'all'):
+                findings.append({'id': 'source-policy-' + source['id'], 'reason': 'Source block admission policy changed'})
             if any(old.get(k) != source.get(k) for k in ('url', 'format', 'targets')):
                 findings.append({'id': 'source-config-' + source['id'], 'reason': 'Source configuration changed'})
                 continue

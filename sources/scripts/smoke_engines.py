@@ -177,7 +177,7 @@ def providers_ready(providers, counts):
     return providers['home-adblock'].get('ruleCount') == counts['clash_block']
 
 
-def check_mihomo(binary, candidate, cases, directory, http_port):
+def check_mihomo(binary, candidate, cases, directory, http_port, *, strict=True):
     api, proxy = free_port(), free_port()
     base = f'http://127.0.0.1:{http_port}'
     host_addresses = {}
@@ -210,34 +210,90 @@ rules:
     with engine_process([str(binary), '-d', str(directory)], directory) as process:
         def ready():
             providers = get_json(f'http://127.0.0.1:{api}/providers/rules')['providers']
-            return providers_ready(providers, counts)
+            if not providers_ready(providers, counts):
+                return False
+            # Provider metadata and the controller can become available before
+            # the proxy listener. A refused connection is not a rule mismatch.
+            with socket.create_connection(('127.0.0.1', proxy), timeout=.5):
+                return True
         wait_ready(process, ready)
         for case in cases:
+            log_path = directory / 'runtime.log'
+            log_offset = log_path.stat().st_size
             request = urllib.request.Request(f"http://{case['host']}:{http_port}/report.json")
             request.set_proxy(f'127.0.0.1:{proxy}', 'http')
+            request_result = None
             try:
                 with OPENER.open(request, timeout=4) as response:
                     response.read()
-            except OSError:
-                pass
-            expected = ('using REJECT',) if case['expected'] == 'block' else (
-                'match Match using DIRECT', 'dial DIRECT (match Match/)')
+                    request_result = 'HTTP ' + str(response.status)
+            except urllib.error.HTTPError as error:
+                request_result = 'HTTP ' + str(error.code)
+                error.close()
+            except OSError as error:
+                # REJECT normally closes the connection, so request failure alone
+                # is neither a block nor a pass; require a fresh routing log.
+                request_result = type(error).__name__ + ': ' + str(error)
             deadline = time.monotonic() + 3
             matched = None
+            actual = None
             while time.monotonic() < deadline:
-                for line in (directory / 'runtime.log').read_text().splitlines():
-                    if f"--> {case['host']}:{http_port}" in line and any(item in line for item in expected):
-                        matched = line
+                with log_path.open('rb') as log:
+                    log.seek(log_offset)
+                    routing_lines = log.read().decode(errors='replace').splitlines()
+                for line in routing_lines:
+                    if f"--> {case['host']}:{http_port}" not in line:
+                        continue
+                    if 'using REJECT' in line:
+                        matched, actual = line, 'block'
+                    elif 'match Match using DIRECT' in line or 'dial DIRECT (match Match/)' in line:
+                        matched, actual = line, 'pass'
                 if matched:
                     break
                 time.sleep(.05)
             if not matched:
-                raise ValueError('Mihomo mismatch: ' + case['id'])
-            results.append({'id': case['id'], 'status': 'passed', 'expected': case['expected']})
+                raise ValueError(f"Mihomo routing evidence missing: {case['id']} host={case['host']} "
+                                 f"expected={case['expected']} actual=unknown; request={request_result}")
+            if strict and actual != case['expected']:
+                raise ValueError(f"Mihomo mismatch: {case['id']} host={case['host']} "
+                                 f"expected={case['expected']} actual={actual}; request={request_result}; "
+                                 f"route={matched}")
+            results.append({'id': case['id'], 'status': 'passed' if actual == case['expected'] else 'mismatch',
+                            'expected': case['expected'], 'actual': actual})
     return results
 
 
-def check_adguard(binary, candidate, cases, directory, http_port, upstream):
+def adguard_reference_probe(candidate):
+    """Choose a domain this reference really blocks, respecting native exceptions."""
+    from scripts.rules.parsers import parse_adguard
+    blocked, allowed = parse_adguard((candidate / 'adguard.txt').read_text(encoding='utf-8-sig'))
+    allowed_suffixes = {rule[2:-1] for rule in allowed if rule.startswith('||')}
+    allowed_exact = {rule[1:-1] for rule in allowed if not rule.startswith('||')}
+    for rule in sorted(blocked):
+        if not rule.startswith('|'):
+            continue
+        suffix = rule.startswith('||')
+        host = rule[2:-1] if suffix else rule[1:-1]
+        labels = host.split('.')
+        if any('.'.join(labels[index:]) in allowed_suffixes for index in range(len(labels))):
+            continue
+        if host in allowed_exact:
+            if not suffix:
+                continue
+            # An exact exception frees the base hostname, not its descendants.
+            for number in range(len(allowed) + 1):
+                probe = f'probe{number}.' + host
+                if len(probe) > 253:
+                    break
+                if probe not in allowed_exact and probe not in allowed_suffixes:
+                    return probe
+            continue
+        if len(host) <= 253:
+            return host
+    raise ValueError('AdGuard reference readiness requires an unexcepted domain block')
+
+
+def check_adguard(binary, candidate, cases, directory, http_port, upstream, *, strict=True):
     web, dns = free_port(), free_port()
     config = f'''http:
   address: 127.0.0.1:{web}
@@ -267,21 +323,29 @@ schema_version: 35
     path.write_text(config)
     results = []
     command = [str(binary), '-w', str(directory), '-c', str(path), '--no-check-update', '--no-permcheck']
-    counts = json.loads((candidate / 'report.json').read_text())['counts']
+    report = json.loads((candidate / 'report.json').read_text())
+    counts = report['counts']
+    expected_count = counts['adguard_block'] + counts['adguard_allow']
+    if not strict:
+        expected_count = report.get('adguard_filter_rules_count', expected_count)
+    probe_host = adguard_reference_probe(candidate) if not strict else None
     with engine_process(command, directory) as process:
         def ready():
             status = get_json(f'http://127.0.0.1:{web}/control/filtering/status')
             if not status.get('filters'):
                 return False
-            loaded = status['filters'][0].get('rules_count', 0) == counts['adguard_block'] + counts['adguard_allow']
+            loaded = status['filters'][0].get('rules_count', 0) == expected_count
             if not loaded:
                 return False
             # The filter metadata can be updated before the replacement matcher
             # is ready; wait for the actual known block to be evaluated as well.
-            blocked_case = next((c for c in cases if c['expected'] == 'block'), None)
-            if blocked_case is None:
-                raise ValueError('AdGuard readiness requires a block scenario')
-            check = get_json(f"http://127.0.0.1:{web}/control/filtering/check_host?name={blocked_case['host']}")
+            host = probe_host
+            if host is None:
+                blocked_case = next((c for c in cases if c['expected'] == 'block'), None)
+                if blocked_case is None:
+                    raise ValueError('AdGuard readiness requires a block scenario')
+                host = blocked_case['host']
+            check = get_json(f"http://127.0.0.1:{web}/control/filtering/check_host?name={host}")
             return check['reason'].startswith('Filtered')
         wait_ready(process, ready)
         for case in cases:
@@ -289,7 +353,7 @@ schema_version: 35
                 kind = 1 if kind_name == 'A' else 28
                 check = get_json(f"http://127.0.0.1:{web}/control/filtering/check_host?name={case['host']}&qtype={kind_name}")
                 blocked = check['reason'].startswith('Filtered')
-                if blocked != (case['expected'] == 'block'):
+                if strict and blocked != (case['expected'] == 'block'):
                     raise ValueError('AdGuard match mismatch: ' + case['id'] + ' ' + str(check))
                 try:
                     address = dns_query(dns, case['host'], kind)
@@ -299,8 +363,10 @@ schema_version: 35
                     socket.AF_INET if kind == 1 else socket.AF_INET6, '192.0.2.123' if kind == 1 else '2001:db8::123')
                 if address != expected:
                     raise ValueError('AdGuard DNS answer mismatch: ' + case['id'])
-                results.append({'id': case['id'], 'query_type': kind_name, 'status': 'passed',
-                                'reason': check['reason'], 'expected': case['expected']})
+                actual = 'block' if blocked else 'pass'
+                results.append({'id': case['id'], 'query_type': kind_name,
+                                'status': 'passed' if actual == case['expected'] else 'mismatch',
+                                'reason': check['reason'], 'expected': case['expected'], 'actual': actual})
     return results
 
 
