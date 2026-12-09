@@ -695,13 +695,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 55234,
+          "line": 55274,
           "raw": "||tz.sec.xiaomi.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 55900,
+          "line": 55966,
           "raw": "||tz.sec.xiaomi.com^"
         }
       ]
@@ -731,7 +731,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 24064,
+          "line": 24080,
           "raw": "||ad.gameley.com^"
         },
         {
@@ -767,7 +767,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 50801,
+          "line": 50838,
           "raw": "||ad.toutiao.com^"
         },
         {
@@ -803,13 +803,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 122291,
+          "line": 122391,
           "raw": "||zhangyuyidong.cn^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 64532,
+          "line": 64623,
           "raw": "||zhangyuyidong.cn^"
         }
       ]
@@ -839,7 +839,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 55146,
+          "line": 55186,
           "raw": "||ads-vp5.xhscdn.com^"
         },
         {
@@ -875,7 +875,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 56060,
+          "line": 56101,
           "raw": "||ads3-normal-hl.zijieapi.com^"
         },
         {
@@ -911,7 +911,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 56061,
+          "line": 56102,
           "raw": "||ads3-normal-lf.zijieapi.com^"
         },
         {
@@ -947,7 +947,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 56062,
+          "line": 56103,
           "raw": "||ads3-normal-lq.zijieapi.com^"
         },
         {
@@ -983,7 +983,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 56066,
+          "line": 56107,
           "raw": "||ads5-normal-hl.zijieapi.com^"
         },
         {
@@ -1019,7 +1019,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 56068,
+          "line": 56109,
           "raw": "||ads5-normal-lf.zijieapi.com^"
         },
         {
@@ -1055,7 +1055,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 56069,
+          "line": 56110,
           "raw": "||ads5-normal-lq.zijieapi.com^"
         },
         {
@@ -1091,13 +1091,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 51758,
+          "line": 51795,
           "raw": "||unityads.unity3d.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 56735,
+          "line": 56805,
           "raw": "||unityads.unity3d.com^"
         }
       ]
@@ -1127,7 +1127,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 61306,
+          "line": 61349,
           "raw": "||adsmoloco.com^"
         },
         {
@@ -1193,13 +1193,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 104871,
+          "line": 104955,
           "raw": "||pangolin-sdk-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 40912,
+          "line": 40964,
           "raw": "||pangolin-sdk-toutiao.com^"
         }
       ]
@@ -1253,13 +1253,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 121824,
+          "line": 121923,
           "raw": "||yfanads.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 63328,
+          "line": 63414,
           "raw": "||yfanads.com^"
         }
       ]
@@ -1289,13 +1289,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 51758,
+          "line": 51795,
           "raw": "||unityads.unity3d.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 56735,
+          "line": 56805,
           "raw": "||unityads.unity3d.com^"
         }
       ]
@@ -1325,7 +1325,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 61306,
+          "line": 61349,
           "raw": "||adsmoloco.com^"
         },
         {
@@ -1385,13 +1385,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 51758,
+          "line": 51795,
           "raw": "||unityads.unity3d.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 56735,
+          "line": 56805,
           "raw": "||unityads.unity3d.com^"
         }
       ]
@@ -1421,7 +1421,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 24064,
+          "line": 24080,
           "raw": "||ad.gameley.com^"
         },
         {
@@ -1481,13 +1481,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 104871,
+          "line": 104955,
           "raw": "||pangolin-sdk-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 40912,
+          "line": 40964,
           "raw": "||pangolin-sdk-toutiao.com^"
         }
       ]
@@ -1517,7 +1517,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 24064,
+          "line": 24080,
           "raw": "||ad.gameley.com^"
         },
         {
@@ -1553,13 +1553,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 105503,
+          "line": 105585,
           "raw": "||pglstatp-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 41548,
+          "line": 41600,
           "raw": "||pglstatp-toutiao.com^"
         }
       ]
@@ -1589,13 +1589,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 105503,
+          "line": 105585,
           "raw": "||pglstatp-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 41548,
+          "line": 41600,
           "raw": "||pglstatp-toutiao.com^"
         }
       ]
@@ -1625,13 +1625,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 104871,
+          "line": 104955,
           "raw": "||pangolin-sdk-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 40912,
+          "line": 40964,
           "raw": "||pangolin-sdk-toutiao.com^"
         }
       ]
@@ -1661,13 +1661,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 26997,
+          "line": 27015,
           "raw": "||data.hicloud.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 17084,
+          "line": 17095,
           "raw": "||data.hicloud.com^"
         }
       ]
@@ -1697,13 +1697,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 26997,
+          "line": 27015,
           "raw": "||data.hicloud.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 17084,
+          "line": 17095,
           "raw": "||data.hicloud.com^"
         }
       ]
@@ -1733,13 +1733,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 105503,
+          "line": 105585,
           "raw": "||pglstatp-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 41548,
+          "line": 41600,
           "raw": "||pglstatp-toutiao.com^"
         }
       ]
@@ -1769,13 +1769,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 105503,
+          "line": 105585,
           "raw": "||pglstatp-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 41548,
+          "line": 41600,
           "raw": "||pglstatp-toutiao.com^"
         }
       ]
@@ -1805,13 +1805,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 105503,
+          "line": 105585,
           "raw": "||pglstatp-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 41548,
+          "line": 41600,
           "raw": "||pglstatp-toutiao.com^"
         }
       ]
@@ -1841,13 +1841,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 105503,
+          "line": 105585,
           "raw": "||pglstatp-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 41548,
+          "line": 41600,
           "raw": "||pglstatp-toutiao.com^"
         }
       ]
@@ -1877,13 +1877,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 105503,
+          "line": 105585,
           "raw": "||pglstatp-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 41548,
+          "line": 41600,
           "raw": "||pglstatp-toutiao.com^"
         }
       ]
@@ -1913,13 +1913,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 105503,
+          "line": 105585,
           "raw": "||pglstatp-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 41548,
+          "line": 41600,
           "raw": "||pglstatp-toutiao.com^"
         }
       ]
@@ -1949,13 +1949,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 105503,
+          "line": 105585,
           "raw": "||pglstatp-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 41548,
+          "line": 41600,
           "raw": "||pglstatp-toutiao.com^"
         }
       ]
@@ -2015,13 +2015,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 122291,
+          "line": 122391,
           "raw": "||zhangyuyidong.cn^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 64532,
+          "line": 64623,
           "raw": "||zhangyuyidong.cn^"
         }
       ]
@@ -2051,13 +2051,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 122291,
+          "line": 122391,
           "raw": "||zhangyuyidong.cn^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 64532,
+          "line": 64623,
           "raw": "||zhangyuyidong.cn^"
         }
       ]
@@ -2087,13 +2087,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 105503,
+          "line": 105585,
           "raw": "||pglstatp-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 41548,
+          "line": 41600,
           "raw": "||pglstatp-toutiao.com^"
         }
       ]
@@ -2123,7 +2123,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 55203,
+          "line": 55243,
           "raw": "||a.market.xiaomi.com^"
         },
         {
@@ -2159,7 +2159,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 55203,
+          "line": 55243,
           "raw": "||a.market.xiaomi.com^"
         },
         {
@@ -2195,7 +2195,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 55203,
+          "line": 55243,
           "raw": "||a.market.xiaomi.com^"
         },
         {
@@ -2231,7 +2231,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 61306,
+          "line": 61349,
           "raw": "||adsmoloco.com^"
         },
         {
@@ -2291,13 +2291,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 51758,
+          "line": 51795,
           "raw": "||unityads.unity3d.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 56735,
+          "line": 56805,
           "raw": "||unityads.unity3d.com^"
         }
       ]
@@ -2327,7 +2327,7 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 60654,
+          "line": 60697,
           "raw": "||adintl.cn^"
         },
         {
@@ -2363,13 +2363,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 51758,
+          "line": 51795,
           "raw": "||unityads.unity3d.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 56735,
+          "line": 56805,
           "raw": "||unityads.unity3d.com^"
         }
       ]
@@ -2399,13 +2399,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 104871,
+          "line": 104955,
           "raw": "||pangolin-sdk-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 40912,
+          "line": 40964,
           "raw": "||pangolin-sdk-toutiao.com^"
         }
       ]
@@ -2435,13 +2435,13 @@
         {
           "source_id": "hagezi-dns",
           "file": "sources/hagezi-dns.txt",
-          "line": 104871,
+          "line": 104955,
           "raw": "||pangolin-sdk-toutiao.com^"
         },
         {
           "source_id": "oisd-dns",
           "file": "sources/oisd-dns.txt",
-          "line": 40912,
+          "line": 40964,
           "raw": "||pangolin-sdk-toutiao.com^"
         }
       ]
