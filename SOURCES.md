@@ -63,9 +63,9 @@ DOMAIN,ad-cdn.qingting.fm
 ## abclq Home DNS Adblock（自维护精选）
 
 - 项目：https://github.com/abclq/home-dns-adblock
-- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/52ef885e6791e8719175438df16b46af7968e34c/dist/adguard-dns.txt
+- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/d170934fd4745c5dce884b260a65d58b9c52fe1e/dist/adguard-dns.txt
 - 原始快照：[sources/home-dns.txt](sources/home-dns.txt)
-- 上游提交：`52ef885e6791e8719175438df16b46af7968e34c`
+- 上游提交：`d170934fd4745c5dce884b260a65d58b9c52fe1e`
 - SHA-256：`8e81e96548a64fda891fd24061ebdf8595629a158e5a55dacb4700c4fc225a21`
 - Git Blob SHA-1：`2097672073d3ab067f51862fb6bf6b09294a2244`
 - 解析结果：拦截 75 条，放行 0 条。
@@ -108,13 +108,13 @@ DOMAIN-SUFFIX,aeventlog.beacon.qq.com
 ## HaGeZi Multi PRO mini
 
 - 项目：https://github.com/hagezi/dns-blocklists
-- 实际下载：https://raw.githubusercontent.com/hagezi/dns-blocklists/3baaae1956b5d7520ce922def6c3485a6a3d9c13/adblock/pro.mini.txt
+- 实际下载：https://raw.githubusercontent.com/hagezi/dns-blocklists/9cad8312374959ef8bbf618e58443fa4a41692c1/adblock/pro.mini.txt
 - 原始快照：[sources/hagezi-dns.txt](sources/hagezi-dns.txt)
-- 上游提交：`3baaae1956b5d7520ce922def6c3485a6a3d9c13`
-- SHA-256：`68b75691e07282ae13187d7449da59aba7b41a79d89c5a20a93116727fe57420`
-- Git Blob SHA-1：`3a6e1fe9e8c3f8d4dcb175b97b317a897435fb7e`
-- 解析结果：拦截 123716 条，放行 0 条。
-- 收录策略：reviewed；选入 0 条，未收录 123716 条；原生放行例外全部保留。
+- 上游提交：`9cad8312374959ef8bbf618e58443fa4a41692c1`
+- SHA-256：`1ea8404ac196372d0884f78af50c54cf6e7421bc5a868f7ac2f3108712cf4c8c`
+- Git Blob SHA-1：`12db47f11177543f5a57b36fef1e7150e36a07f0`
+- 解析结果：拦截 124141 条，放行 0 条。
+- 收录策略：reviewed；选入 0 条，未收录 124141 条；原生放行例外全部保留。
 - clash：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 - adguard：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 
@@ -124,10 +124,10 @@ DOMAIN-SUFFIX,aeventlog.beacon.qq.com
 - 实际下载：https://abp.oisd.nl/basic/
 - 原始快照：[sources/oisd-dns.txt](sources/oisd-dns.txt)
 - 上游提交：`未固定：离线输入或非 GitHub 来源`
-- SHA-256：`8d76205a511d61e299f9ec44572e9b5fa8e0ee0fdc5f634c564a1e4a3ba033bb`
-- Git Blob SHA-1：`b2041e6215955d227a18274c507000e7a73b786d`
-- 解析结果：拦截 69424 条，放行 0 条。
-- 收录策略：reviewed；选入 0 条，未收录 69424 条；原生放行例外全部保留。
+- SHA-256：`0d1249d1b04f4a6b2236bd180a6f83b2f3c7d74f3cf013a5f248f1755e318140`
+- Git Blob SHA-1：`32b578c24dfb37aa1b65163bca6abd1bb4cbd24f`
+- 解析结果：拦截 69647 条，放行 0 条。
+- 收录策略：reviewed；选入 0 条，未收录 69647 条；原生放行例外全部保留。
 - clash：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 - adguard：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 
