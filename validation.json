@@ -6,8 +6,8 @@
     {
       "id": "output-volume-clash_block",
       "reason": "Published block coverage changed beyond threshold",
-      "added": 13,
-      "removed": 252620,
+      "added": 24,
+      "removed": 252624,
       "previous": 253628
     },
     {
@@ -95,7 +95,7 @@
     {
       "id": "output-volume-adguard_block",
       "reason": "Published block coverage changed beyond threshold",
-      "added": 0,
+      "added": 14,
       "removed": 251608,
       "previous": 252647
     },
@@ -145,7 +145,7 @@
         {
           "source_id": "awa-clash",
           "file": "sources/awa-clash.txt",
-          "line": 1006,
+          "line": 1022,
           "raw": "  - DOMAIN-KEYWORD,-ad.sm.cn"
         }
       ]
@@ -184,7 +184,7 @@
         {
           "source_id": "awa-clash",
           "file": "sources/awa-clash.txt",
-          "line": 1007,
+          "line": 1023,
           "raw": "  - DOMAIN-KEYWORD,-ad.video.yximgs.com"
         }
       ]
@@ -223,7 +223,7 @@
         {
           "source_id": "awa-clash",
           "file": "sources/awa-clash.txt",
-          "line": 1008,
+          "line": 1024,
           "raw": "  - DOMAIN-KEYWORD,-ad.wtzw.com"
         }
       ]
@@ -262,7 +262,7 @@
         {
           "source_id": "awa-clash",
           "file": "sources/awa-clash.txt",
-          "line": 1009,
+          "line": 1025,
           "raw": "  - DOMAIN-KEYWORD,-be-pack-sign.pglstatp-toutiao.com"
         }
       ]
@@ -652,7 +652,7 @@
         {
           "source_id": "awa-dns",
           "file": "sources/awa-dns.txt",
-          "line": 992,
+          "line": 1008,
           "raw": "*-ad.sm.cn*"
         }
       ]
@@ -691,7 +691,7 @@
         {
           "source_id": "awa-dns",
           "file": "sources/awa-dns.txt",
-          "line": 993,
+          "line": 1009,
           "raw": "*-ad.video.yximgs.com*"
         }
       ]
@@ -730,7 +730,7 @@
         {
           "source_id": "awa-dns",
           "file": "sources/awa-dns.txt",
-          "line": 994,
+          "line": 1010,
           "raw": "*-ad.wtzw.com*"
         }
       ]
@@ -769,7 +769,7 @@
         {
           "source_id": "awa-dns",
           "file": "sources/awa-dns.txt",
-          "line": 995,
+          "line": 1011,
           "raw": "*-be-pack-sign.pglstatp-toutiao.com*"
         }
       ]
@@ -790,7 +790,18 @@
         "AND,((IP-CIDR,182.254.116.116/32,no-resolve),(NOT,((DOMAIN,app.adjust.com))))",
         "AND,((IP-CIDR,203.205.137.89/32,no-resolve),(NOT,((DOMAIN,app.adjust.com))))",
         "AND,((IP-CIDR,218.77.192.51/32,no-resolve),(NOT,((DOMAIN,app.adjust.com))))",
-        "AND,((IP-CIDR,38.190.225.166/32,no-resolve),(NOT,((DOMAIN,app.adjust.com))))"
+        "AND,((IP-CIDR,38.190.225.166/32,no-resolve),(NOT,((DOMAIN,app.adjust.com))))",
+        "DOMAIN,ad.nbxskeji.com",
+        "DOMAIN,c.gdt.qq.com",
+        "DOMAIN,c3.gdt.qq.com",
+        "DOMAIN,report.shunchangzhixing.com",
+        "DOMAIN,sdk-adx.shanghailingye.cn",
+        "DOMAIN,tm.sigmob.cn",
+        "DOMAIN,tstatic.66mobi.com",
+        "DOMAIN,ulog-sdk.ksapisrv.com",
+        "DOMAIN,union.eff.qq.com",
+        "DOMAIN,v.gdt.qq.com",
+        "DOMAIN,v3mi.gdt.qq.com"
       ],
       "removed": [
         "DOMAIN,ad.gameley.com",
@@ -815,10 +826,14 @@
         "DOMAIN,config.unityads.unity3d.com",
         "DOMAIN,de.ad.gameley.com",
         "DOMAIN,errnewlog.umeng.com",
+        "DOMAIN,fancyapi.com",
+        "DOMAIN,g.fancyapi.com",
         "DOMAIN,gromore.pangolin-sdk-toutiao.com",
         "DOMAIN,jp.ad.gameley.com",
+        "DOMAIN,l6.fancyapi.com",
         "DOMAIN,lf3-ad-union-sdk.pglstatp-toutiao.com",
         "DOMAIN,lf6-ad-union-sdk.pglstatp-toutiao.com",
+        "DOMAIN,lftxali.fancyapi.com",
         "DOMAIN,log-api.pangolin-sdk-toutiao.com",
         "DOMAIN,metrics.data.hicloud.com",
         "DOMAIN,metrics2.data.hicloud.com",
@@ -836,6 +851,7 @@
         "DOMAIN,sf3-fe-tos.pglstatp-toutiao.com",
         "DOMAIN,t1.a.market.xiaomi.com",
         "DOMAIN,t2.a.market.xiaomi.com",
+        "DOMAIN,t2.fancyapi.com",
         "DOMAIN,t3.a.market.xiaomi.com",
         "DOMAIN,tr-asia.adsmoloco.com",
         "DOMAIN,tz.sec.xiaomi.com",
@@ -76945,7 +76961,6 @@
         "DOMAIN-SUFFIX,fancy-morning-4f2e.cobui68399v5.workers.dev",
         "DOMAIN-SUFFIX,fancy-rain-e484.0xwilliamortiz.workers.dev",
         "DOMAIN-SUFFIX,fancyactivity.com",
-        "DOMAIN-SUFFIX,fancyapi.com",
         "DOMAIN-SUFFIX,fancybagel.org",
         "DOMAIN-SUFFIX,fancycolorlist.net",
         "DOMAIN-SUFFIX,fancydsp.com",
@@ -253617,7 +253632,22 @@
       ]
     },
     "adguard_block": {
-      "added": [],
+      "added": [
+        "||ad.nbxskeji.com^",
+        "||c.gdt.qq.com^",
+        "||c3.gdt.qq.com^",
+        "||report.shunchangzhixing.com^",
+        "||sdk-adx.shanghailingye.cn^",
+        "||sdkg.fancyapi.com^",
+        "||sf6-fe-tos.pglstatp-toutiao.com^",
+        "||static.fancyapi.com^",
+        "||tm.sigmob.cn^",
+        "||tstatic.66mobi.com^",
+        "||ulog-sdk.ksapisrv.com^",
+        "||union.eff.qq.com^",
+        "||v.gdt.qq.com^",
+        "||v3mi.gdt.qq.com^"
+      ],
       "removed": [
         "||0--d.com^",
         "||0-0.fr^",
@@ -505432,9 +505462,9 @@
     }
   },
   "output_sha256": {
-    "clash.yaml": "129a6eaf92b7489a1f9f89bb3478d052cbb017232b176a53358229859a8d3091",
+    "clash.yaml": "5443008b6ad492c285db7b37a0406c5ffa237b73b783442f2df45a7ad4b83fe1",
     "clash-allow.yaml": "e6f158937a6f5b0f3ec6f92eef49c619f5da1bb644b485def9e1139f869ac393",
-    "adguard.txt": "50530f4227ac32b4328f36536b928a646aecedb945beadcb6e7e700e6b72a4b4"
+    "adguard.txt": "11cd0dc9b6ceaddd162d9573c9e8665f0c3bedb9ff061a9d512ae9d5a48ab5a7"
   },
   "config_sha256": "49bf8d0bb92958f50f14de9b8439106bb5a68bb6c6c66731df904e0daa5842f3",
   "protection_sha256": "a8c740603253e349022a6e32c521d8cd4e8f9aca90c22ca7c68dc7f6134572a3",
