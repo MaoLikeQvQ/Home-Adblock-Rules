@@ -6,8 +6,8 @@
     {
       "id": "output-volume-clash_block",
       "reason": "Published block coverage changed beyond threshold",
-      "added": 24,
-      "removed": 252624,
+      "added": 46,
+      "removed": 252628,
       "previous": 253628
     },
     {
@@ -95,8 +95,8 @@
     {
       "id": "output-volume-adguard_block",
       "reason": "Published block coverage changed beyond threshold",
-      "added": 14,
-      "removed": 251608,
+      "added": 31,
+      "removed": 251607,
       "previous": 252647
     },
     {
@@ -145,7 +145,7 @@
         {
           "source_id": "awa-clash",
           "file": "sources/awa-clash.txt",
-          "line": 1022,
+          "line": 1040,
           "raw": "  - DOMAIN-KEYWORD,-ad.sm.cn"
         }
       ]
@@ -184,7 +184,7 @@
         {
           "source_id": "awa-clash",
           "file": "sources/awa-clash.txt",
-          "line": 1023,
+          "line": 1041,
           "raw": "  - DOMAIN-KEYWORD,-ad.video.yximgs.com"
         }
       ]
@@ -223,7 +223,7 @@
         {
           "source_id": "awa-clash",
           "file": "sources/awa-clash.txt",
-          "line": 1024,
+          "line": 1042,
           "raw": "  - DOMAIN-KEYWORD,-ad.wtzw.com"
         }
       ]
@@ -262,7 +262,7 @@
         {
           "source_id": "awa-clash",
           "file": "sources/awa-clash.txt",
-          "line": 1025,
+          "line": 1043,
           "raw": "  - DOMAIN-KEYWORD,-be-pack-sign.pglstatp-toutiao.com"
         }
       ]
@@ -652,7 +652,7 @@
         {
           "source_id": "awa-dns",
           "file": "sources/awa-dns.txt",
-          "line": 1008,
+          "line": 1026,
           "raw": "*-ad.sm.cn*"
         }
       ]
@@ -691,7 +691,7 @@
         {
           "source_id": "awa-dns",
           "file": "sources/awa-dns.txt",
-          "line": 1009,
+          "line": 1027,
           "raw": "*-ad.video.yximgs.com*"
         }
       ]
@@ -730,7 +730,7 @@
         {
           "source_id": "awa-dns",
           "file": "sources/awa-dns.txt",
-          "line": 1010,
+          "line": 1028,
           "raw": "*-ad.wtzw.com*"
         }
       ]
@@ -769,7 +769,7 @@
         {
           "source_id": "awa-dns",
           "file": "sources/awa-dns.txt",
-          "line": 1011,
+          "line": 1029,
           "raw": "*-be-pack-sign.pglstatp-toutiao.com*"
         }
       ]
@@ -792,28 +792,52 @@
         "AND,((IP-CIDR,218.77.192.51/32,no-resolve),(NOT,((DOMAIN,app.adjust.com))))",
         "AND,((IP-CIDR,38.190.225.166/32,no-resolve),(NOT,((DOMAIN,app.adjust.com))))",
         "DOMAIN,ad.nbxskeji.com",
+        "DOMAIN,analytics.map.qq.com",
+        "DOMAIN,analytics.us.tiktok.com",
+        "DOMAIN,bdlog.tanx.com",
+        "DOMAIN,bootrealtime.uve.weibo.com",
+        "DOMAIN,brandvideo.biz.weibo.com",
         "DOMAIN,c.gdt.qq.com",
         "DOMAIN,c3.gdt.qq.com",
+        "DOMAIN,cheka.biz.weibo.com",
+        "DOMAIN,ex.m.jd.com",
+        "DOMAIN,im-x.jd.com",
+        "DOMAIN,kadmimage.biz.weibo.com",
+        "DOMAIN,preload-click.uve.weibo.com",
+        "DOMAIN,preload-impression.uve.weibo.com",
         "DOMAIN,report.shunchangzhixing.com",
         "DOMAIN,sdk-adx.shanghailingye.cn",
+        "DOMAIN,sdkaction.biz.weibo.com",
+        "DOMAIN,sdkclick.biz.weibo.com",
+        "DOMAIN,sdkclick.uve.weibo.com",
+        "DOMAIN,sdkmonitor.biz.weibo.com",
+        "DOMAIN,seeds-sina.xycdn.com",
+        "DOMAIN,sh.jd.com",
+        "DOMAIN,sugar.zhihu.com",
         "DOMAIN,tm.sigmob.cn",
+        "DOMAIN,toblog.volceapplog.com",
         "DOMAIN,tstatic.66mobi.com",
         "DOMAIN,ulog-sdk.ksapisrv.com",
         "DOMAIN,union.eff.qq.com",
         "DOMAIN,v.gdt.qq.com",
-        "DOMAIN,v3mi.gdt.qq.com"
+        "DOMAIN,v3mi.gdt.qq.com",
+        "DOMAIN,vs.biz.weibo.com",
+        "DOMAIN,wbapp.mobile.sina.cn",
+        "DOMAIN,wbapp.uve.weibo.com"
       ],
       "removed": [
         "DOMAIN,ad.gameley.com",
         "DOMAIN,ad.toutiao.com",
         "DOMAIN,adm.zhangyuyidong.cn",
         "DOMAIN,ads-vp5.xhscdn.com",
+        "DOMAIN,ads.google.cn",
         "DOMAIN,ads3-normal-hl.zijieapi.com",
         "DOMAIN,ads3-normal-lf.zijieapi.com",
         "DOMAIN,ads3-normal-lq.zijieapi.com",
         "DOMAIN,ads5-normal-hl.zijieapi.com",
         "DOMAIN,ads5-normal-lf.zijieapi.com",
         "DOMAIN,ads5-normal-lq.zijieapi.com",
+        "DOMAIN,adsense.google.cn",
         "DOMAIN,adserver.unityads.unity3d.com",
         "DOMAIN,adsmoloco.com",
         "DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net",
@@ -821,6 +845,7 @@
         "DOMAIN,api-access.pangolin-sdk-toutiao1.com",
         "DOMAIN,api.yfanads.com",
         "DOMAIN,auction.unityads.unity3d.com",
+        "DOMAIN,biz.weibo.com",
         "DOMAIN,cdn-f.adsmoloco.com",
         "DOMAIN,cnlogs.umeng.com",
         "DOMAIN,config.unityads.unity3d.com",
@@ -828,6 +853,7 @@
         "DOMAIN,errnewlog.umeng.com",
         "DOMAIN,fancyapi.com",
         "DOMAIN,g.fancyapi.com",
+        "DOMAIN,gemini.yahoo.com",
         "DOMAIN,gromore.pangolin-sdk-toutiao.com",
         "DOMAIN,jp.ad.gameley.com",
         "DOMAIN,l6.fancyapi.com",
@@ -253634,19 +253660,36 @@
     "adguard_block": {
       "added": [
         "||ad.nbxskeji.com^",
+        "||bdlog.tanx.com^",
+        "||bootrealtime.uve.weibo.com^",
+        "||brandvideo.biz.weibo.com^",
         "||c.gdt.qq.com^",
         "||c3.gdt.qq.com^",
+        "||cheka.biz.weibo.com^",
+        "||ex.m.jd.com^",
+        "||kadmimage.biz.weibo.com^",
+        "||preload-click.uve.weibo.com^",
+        "||preload-impression.uve.weibo.com^",
         "||report.shunchangzhixing.com^",
         "||sdk-adx.shanghailingye.cn^",
+        "||sdkaction.biz.weibo.com^",
+        "||sdkclick.biz.weibo.com^",
+        "||sdkclick.uve.weibo.com^",
         "||sdkg.fancyapi.com^",
+        "||sdkmonitor.biz.weibo.com^",
+        "||seeds-sina.xycdn.com^",
         "||sf6-fe-tos.pglstatp-toutiao.com^",
+        "||sh.jd.com^",
         "||static.fancyapi.com^",
         "||tm.sigmob.cn^",
+        "||toblog.volceapplog.com^",
         "||tstatic.66mobi.com^",
         "||ulog-sdk.ksapisrv.com^",
         "||union.eff.qq.com^",
         "||v.gdt.qq.com^",
-        "||v3mi.gdt.qq.com^"
+        "||v3mi.gdt.qq.com^",
+        "||vs.biz.weibo.com^",
+        "||wbapp.uve.weibo.com^"
       ],
       "removed": [
         "||0--d.com^",
@@ -266005,6 +266048,7 @@
         "||ads.golfweek.com^",
         "||ads.goodreads.com^",
         "||ads.goodvibres.com^",
+        "||ads.google.cn^",
         "||ads.google.com^",
         "||ads.googlemet.com^",
         "||ads.gosu.vn^",
@@ -267300,6 +267344,7 @@
         "||adsend.de^",
         "||adsenix.com^",
         "||adsense.com^",
+        "||adsense.google.cn^",
         "||adsense.google.com^",
         "||adsensecamp.com^",
         "||adsensecustomsearchads.com^",
@@ -276423,7 +276468,6 @@
         "||analytics.manualdaweb.com^",
         "||analytics.manuelmark.click^",
         "||analytics.map-choice.org^",
-        "||analytics.map.qq.com^",
         "||analytics.mapiful.com^",
         "||analytics.marbesta.com^",
         "||analytics.marcel-more.de^",
@@ -278800,7 +278844,6 @@
         "||analytics.us.tiktok.com.bytedance.akadns.net^",
         "||analytics.us.tiktok.com.bytewlb.akadns.net^",
         "||analytics.us.tiktok.com.edgesuite.net^",
-        "||analytics.us.tiktok.com^",
         "||analytics.usdm.net^",
         "||analytics.usecalcpro.com^",
         "||analytics.useonward.com^",
@@ -289978,6 +290021,7 @@
         "||biz.coface.com^",
         "||biz.gexing.com^",
         "||biz.thebizrebelution.com^",
+        "||biz.weibo.com^",
         "||biz1.kddi.com^",
         "||biz2.kddi.com^",
         "||biz4.sandai.net^",
@@ -336307,6 +336351,7 @@
         "||gembul.xyz^",
         "||gemeoscontabilidade.com^",
         "||gemet.atma.com^",
+        "||gemini.yahoo.com^",
         "||geminidshotgun.top^",
         "||geminiomnigenerator.com^",
         "||geminisailingzillion.com^",
@@ -352646,7 +352691,6 @@
         "||im-apps.net^",
         "||im-pd.com^",
         "||im-sentry.sportmaster.ru^",
-        "||im-x.jd.com^",
         "||im.52441.com^",
         "||im.c.yimg.jp^",
         "||im.of.pl^",
@@ -467380,7 +467424,6 @@
         "||sugar.thepacii.com^",
         "||sugar.vinhkietla.co.uk.greylabeldelivery.com^",
         "||sugar.vinhkietla.co.uk^",
-        "||sugar.zhihu.com^",
         "||sugarandpearl.com^",
         "||sugarboxxx.net^",
         "||sugarcrm.com^",
@@ -493248,7 +493291,6 @@
         "||wb2b.shyzljdxyu.lol^",
         "||wb3nh.xpex769p5rt2e3hv8r2ur3ehrjxqqik6.cyou^",
         "||wbamedia.com^",
-        "||wbapp.mobile.sina.cn^",
         "||wbbanner.mrn-news.de^",
         "||wbbooupkjgwox.site^",
         "||wbcdraefzhffi.site^",
@@ -505462,9 +505504,9 @@
     }
   },
   "output_sha256": {
-    "clash.yaml": "5443008b6ad492c285db7b37a0406c5ffa237b73b783442f2df45a7ad4b83fe1",
+    "clash.yaml": "aa3d2be5e61ec7b0d257c2e92f15dd6110fd59732c6590274fd1498e596d9b6f",
     "clash-allow.yaml": "e6f158937a6f5b0f3ec6f92eef49c619f5da1bb644b485def9e1139f869ac393",
-    "adguard.txt": "11cd0dc9b6ceaddd162d9573c9e8665f0c3bedb9ff061a9d512ae9d5a48ab5a7"
+    "adguard.txt": "e7795c90b96e038b723b940004e8102d4029e71caf6eaaa2447504fe55483b4e"
   },
   "config_sha256": "49bf8d0bb92958f50f14de9b8439106bb5a68bb6c6c66731df904e0daa5842f3",
   "protection_sha256": "a8c740603253e349022a6e32c521d8cd4e8f9aca90c22ca7c68dc7f6134572a3",

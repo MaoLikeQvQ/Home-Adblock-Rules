@@ -7,14 +7,14 @@ Mihomo 移除 58 条被已有后缀覆盖的冗余规则；原文归属保存在
 ## AWAvenue 秋风广告规则（Clash Classical）
 
 - 项目：https://github.com/TG-Twilight/AWAvenue-Ads-Rule
-- 实际下载：https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/affa8a51bdbddd5e5a33083bc50e4425461ff851/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml
+- 实际下载：https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/cc846df896d0760d5a4fa47579f6166cf03a3076/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml
 - 原始快照：[sources/awa-clash.txt](sources/awa-clash.txt)
-- 上游提交：`affa8a51bdbddd5e5a33083bc50e4425461ff851`
-- SHA-256：`66457bc49f12aaa87d2c4229a4fcc1aa9d8202f1418905cb26cf3c1db35fd818`
-- Git Blob SHA-1：`94c2935ebe54c12fc39903fcc29713ecd34c6d85`
-- 解析结果：拦截 1013 条，放行 0 条。
-- 收录策略：all；选入 1013 条，未收录 0 条；原生放行例外全部保留。
-- clash：按来源顺序新增 1013 条；与之前来源重复 0 条；最终保留 956 条；该来源独有 955 条。
+- 上游提交：`cc846df896d0760d5a4fa47579f6166cf03a3076`
+- SHA-256：`f8e30d5a388cf529a2cfe411486688b16e8705b3042013e1804625eb2135a0cf`
+- Git Blob SHA-1：`76205f99afa44227fbb30aea82ce5e858208a122`
+- 解析结果：拦截 1031 条，放行 0 条。
+- 收录策略：all；选入 1031 条，未收录 0 条；原生放行例外全部保留。
+- clash：按来源顺序新增 1031 条；与之前来源重复 0 条；最终保留 974 条；该来源独有 973 条。
 
 独有规则示例：
 
@@ -35,14 +35,14 @@ DOMAIN,ad-cdn.qingting.fm
 ## AWAvenue 秋风广告规则（AdGuard DNS）
 
 - 项目：https://github.com/TG-Twilight/AWAvenue-Ads-Rule
-- 实际下载：https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/affa8a51bdbddd5e5a33083bc50e4425461ff851/AWAvenue-Ads-Rule.txt
+- 实际下载：https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/cc846df896d0760d5a4fa47579f6166cf03a3076/AWAvenue-Ads-Rule.txt
 - 原始快照：[sources/awa-dns.txt](sources/awa-dns.txt)
-- 上游提交：`affa8a51bdbddd5e5a33083bc50e4425461ff851`
-- SHA-256：`71d54c48fa247c54bf187ff1ed3c947194aac01d9bef22888d33eeb5459ebacc`
-- Git Blob SHA-1：`820f3f2f9484901d490eb7ba136d660f68f9adfa`
-- 解析结果：拦截 995 条，放行 0 条。
-- 收录策略：all；选入 995 条，未收录 0 条；原生放行例外全部保留。
-- adguard：按来源顺序新增 995 条；与之前来源重复 0 条；最终保留 994 条；该来源独有 978 条。
+- 上游提交：`cc846df896d0760d5a4fa47579f6166cf03a3076`
+- SHA-256：`1dcdc6138bf7705f76f62767030780ed7e6ebfc2627f0b8c6f284ff90d17df41`
+- Git Blob SHA-1：`1289321c50299c659bfb0e6cf864d45d224ab353`
+- 解析结果：拦截 1013 条，放行 0 条。
+- 收录策略：all；选入 1013 条，未收录 0 条；原生放行例外全部保留。
+- adguard：按来源顺序新增 1013 条；与之前来源重复 0 条；最终保留 1012 条；该来源独有 996 条。
 
 独有规则示例：
 
@@ -63,9 +63,9 @@ DOMAIN,ad-cdn.qingting.fm
 ## abclq Home DNS Adblock（自维护精选）
 
 - 项目：https://github.com/abclq/home-dns-adblock
-- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/12f20d77848cbfc5e99f3b788a5928b2460df0cf/dist/adguard-dns.txt
+- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/5c5ca1d49d6b40de87326c08e47f1366b48bbb5e/dist/adguard-dns.txt
 - 原始快照：[sources/home-dns.txt](sources/home-dns.txt)
-- 上游提交：`12f20d77848cbfc5e99f3b788a5928b2460df0cf`
+- 上游提交：`5c5ca1d49d6b40de87326c08e47f1366b48bbb5e`
 - SHA-256：`8e81e96548a64fda891fd24061ebdf8595629a158e5a55dacb4700c4fc225a21`
 - Git Blob SHA-1：`2097672073d3ab067f51862fb6bf6b09294a2244`
 - 解析结果：拦截 75 条，放行 0 条。
@@ -108,13 +108,13 @@ DOMAIN-SUFFIX,aeventlog.beacon.qq.com
 ## HaGeZi Multi PRO mini
 
 - 项目：https://github.com/hagezi/dns-blocklists
-- 实际下载：https://raw.githubusercontent.com/hagezi/dns-blocklists/92b3fcb16ae6606160e950d39a52eb4119769a86/adblock/pro.mini.txt
+- 实际下载：https://raw.githubusercontent.com/hagezi/dns-blocklists/94496b9731cb83671295f2903556b3d98c503370/adblock/pro.mini.txt
 - 原始快照：[sources/hagezi-dns.txt](sources/hagezi-dns.txt)
-- 上游提交：`92b3fcb16ae6606160e950d39a52eb4119769a86`
-- SHA-256：`978cef02dc015a3bd49e256b2fd04b50376fb2d68da77e750cded2f5430621a1`
-- Git Blob SHA-1：`1351e73af484dd7d77a5ae8638da3a8dc5a6dcba`
-- 解析结果：拦截 122175 条，放行 0 条。
-- 收录策略：reviewed；选入 0 条，未收录 122175 条；原生放行例外全部保留。
+- 上游提交：`94496b9731cb83671295f2903556b3d98c503370`
+- SHA-256：`6e1eb4e900bd9e3294b1fbcca2f333397de1106ca050e64823ddc60b0398c43a`
+- Git Blob SHA-1：`961f90699676a29c9328924e1799362ffe06709f`
+- 解析结果：拦截 122219 条，放行 0 条。
+- 收录策略：reviewed；选入 0 条，未收录 122219 条；原生放行例外全部保留。
 - clash：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 - adguard：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 
@@ -124,10 +124,10 @@ DOMAIN-SUFFIX,aeventlog.beacon.qq.com
 - 实际下载：https://abp.oisd.nl/basic/
 - 原始快照：[sources/oisd-dns.txt](sources/oisd-dns.txt)
 - 上游提交：`未固定：离线输入或非 GitHub 来源`
-- SHA-256：`98ef1bcb6640805f503711f2a595da95745be6dd9713de635a1b2a3f886d8e2c`
-- Git Blob SHA-1：`79420b4441d63f2709bcde20aa417215a3cff5f1`
-- 解析结果：拦截 70590 条，放行 0 条。
-- 收录策略：reviewed；选入 0 条，未收录 70590 条；原生放行例外全部保留。
+- SHA-256：`03b867b8ffd360ab29e6bd3ee77e8f4609ce7415fd28f57fc32178cb069135a5`
+- Git Blob SHA-1：`5065af6c5a07b106a6c5ea9bc11d96cc081294aa`
+- 解析结果：拦截 70684 条，放行 0 条。
+- 收录策略：reviewed；选入 0 条，未收录 70684 条；原生放行例外全部保留。
 - clash：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 - adguard：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 

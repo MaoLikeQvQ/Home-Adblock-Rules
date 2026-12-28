@@ -2,7 +2,7 @@
   "schema_version": 2,
   "mihomo_allow_mode": "compiled",
   "optimization": {
-    "clash_before_compaction": 1086,
+    "clash_before_compaction": 1104,
     "covered_domain_rules_removed": 58
   },
   "protection": {
@@ -66,27 +66,27 @@
       ],
       "min_rules": 500,
       "block_policy": "all",
-      "upstream_commit": "affa8a51bdbddd5e5a33083bc50e4425461ff851",
-      "resolved_url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/affa8a51bdbddd5e5a33083bc50e4425461ff851/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml",
-      "sha256": "66457bc49f12aaa87d2c4229a4fcc1aa9d8202f1418905cb26cf3c1db35fd818",
-      "git_blob_sha1": "94c2935ebe54c12fc39903fcc29713ecd34c6d85",
+      "upstream_commit": "cc846df896d0760d5a4fa47579f6166cf03a3076",
+      "resolved_url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/cc846df896d0760d5a4fa47579f6166cf03a3076/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml",
+      "sha256": "f8e30d5a388cf529a2cfe411486688b16e8705b3042013e1804625eb2135a0cf",
+      "git_blob_sha1": "76205f99afa44227fbb30aea82ce5e858208a122",
       "snapshot": "sources/awa-clash.txt",
-      "block_rules": 1013,
+      "block_rules": 1031,
       "allow_rules": 0,
       "selection": {
         "block_policy": "all",
-        "selected_blocks": 1013,
+        "selected_blocks": 1031,
         "withheld_blocks": 0,
         "allow_policy": "preserve-all",
         "records": []
       },
       "contribution": {
         "clash": {
-          "input_block_rules": 1013,
-          "added_after_previous_sources": 1013,
+          "input_block_rules": 1031,
+          "added_after_previous_sources": 1031,
           "duplicates_with_previous_sources": 0,
-          "retained_in_output": 956,
-          "exclusive_block_rules": 955,
+          "retained_in_output": 974,
+          "exclusive_block_rules": 973,
           "exclusive_examples": [
             "DOMAIN,1500020991.vodplayer.wxamedia.com",
             "DOMAIN,1500022744.vodplayer.wxamedia.com",
@@ -115,27 +115,27 @@
       ],
       "min_rules": 500,
       "block_policy": "all",
-      "upstream_commit": "affa8a51bdbddd5e5a33083bc50e4425461ff851",
-      "resolved_url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/affa8a51bdbddd5e5a33083bc50e4425461ff851/AWAvenue-Ads-Rule.txt",
-      "sha256": "71d54c48fa247c54bf187ff1ed3c947194aac01d9bef22888d33eeb5459ebacc",
-      "git_blob_sha1": "820f3f2f9484901d490eb7ba136d660f68f9adfa",
+      "upstream_commit": "cc846df896d0760d5a4fa47579f6166cf03a3076",
+      "resolved_url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/cc846df896d0760d5a4fa47579f6166cf03a3076/AWAvenue-Ads-Rule.txt",
+      "sha256": "1dcdc6138bf7705f76f62767030780ed7e6ebfc2627f0b8c6f284ff90d17df41",
+      "git_blob_sha1": "1289321c50299c659bfb0e6cf864d45d224ab353",
       "snapshot": "sources/awa-dns.txt",
-      "block_rules": 995,
+      "block_rules": 1013,
       "allow_rules": 0,
       "selection": {
         "block_policy": "all",
-        "selected_blocks": 995,
+        "selected_blocks": 1013,
         "withheld_blocks": 0,
         "allow_policy": "preserve-all",
         "records": []
       },
       "contribution": {
         "adguard": {
-          "input_block_rules": 995,
-          "added_after_previous_sources": 995,
+          "input_block_rules": 1013,
+          "added_after_previous_sources": 1013,
           "duplicates_with_previous_sources": 0,
-          "retained_in_output": 994,
-          "exclusive_block_rules": 978,
+          "retained_in_output": 1012,
+          "exclusive_block_rules": 996,
           "exclusive_examples": [
             "*-ad.sm.cn*",
             "*-ad.video.yximgs.com*",
@@ -164,8 +164,8 @@
       ],
       "min_rules": 50,
       "block_policy": "all",
-      "upstream_commit": "12f20d77848cbfc5e99f3b788a5928b2460df0cf",
-      "resolved_url": "https://raw.githubusercontent.com/abclq/home-dns-adblock/12f20d77848cbfc5e99f3b788a5928b2460df0cf/dist/adguard-dns.txt",
+      "upstream_commit": "5c5ca1d49d6b40de87326c08e47f1366b48bbb5e",
+      "resolved_url": "https://raw.githubusercontent.com/abclq/home-dns-adblock/5c5ca1d49d6b40de87326c08e47f1366b48bbb5e/dist/adguard-dns.txt",
       "sha256": "8e81e96548a64fda891fd24061ebdf8595629a158e5a55dacb4700c4fc225a21",
       "git_blob_sha1": "2097672073d3ab067f51862fb6bf6b09294a2244",
       "snapshot": "sources/home-dns.txt",
@@ -233,17 +233,17 @@
       ],
       "min_rules": 50000,
       "block_policy": "reviewed",
-      "upstream_commit": "92b3fcb16ae6606160e950d39a52eb4119769a86",
-      "resolved_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/92b3fcb16ae6606160e950d39a52eb4119769a86/adblock/pro.mini.txt",
-      "sha256": "978cef02dc015a3bd49e256b2fd04b50376fb2d68da77e750cded2f5430621a1",
-      "git_blob_sha1": "1351e73af484dd7d77a5ae8638da3a8dc5a6dcba",
+      "upstream_commit": "94496b9731cb83671295f2903556b3d98c503370",
+      "resolved_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/94496b9731cb83671295f2903556b3d98c503370/adblock/pro.mini.txt",
+      "sha256": "6e1eb4e900bd9e3294b1fbcca2f333397de1106ca050e64823ddc60b0398c43a",
+      "git_blob_sha1": "961f90699676a29c9328924e1799362ffe06709f",
       "snapshot": "sources/hagezi-dns.txt",
-      "block_rules": 122175,
+      "block_rules": 122219,
       "allow_rules": 0,
       "selection": {
         "block_policy": "reviewed",
         "selected_blocks": 0,
-        "withheld_blocks": 122175,
+        "withheld_blocks": 122219,
         "allow_policy": "preserve-all",
         "records": []
       },
@@ -281,15 +281,15 @@
       "min_rules": 30000,
       "block_policy": "reviewed",
       "resolved_url": "https://abp.oisd.nl/basic/",
-      "sha256": "98ef1bcb6640805f503711f2a595da95745be6dd9713de635a1b2a3f886d8e2c",
-      "git_blob_sha1": "79420b4441d63f2709bcde20aa417215a3cff5f1",
+      "sha256": "03b867b8ffd360ab29e6bd3ee77e8f4609ce7415fd28f57fc32178cb069135a5",
+      "git_blob_sha1": "5065af6c5a07b106a6c5ea9bc11d96cc081294aa",
       "snapshot": "sources/oisd-dns.txt",
-      "block_rules": 70590,
+      "block_rules": 70684,
       "allow_rules": 0,
       "selection": {
         "block_policy": "reviewed",
         "selected_blocks": 0,
-        "withheld_blocks": 70590,
+        "withheld_blocks": 70684,
         "allow_policy": "preserve-all",
         "records": []
       },
@@ -315,16 +315,16 @@
     }
   ],
   "counts": {
-    "clash_block": 1028,
+    "clash_block": 1046,
     "clash_allow": 1,
-    "adguard_block": 1053,
+    "adguard_block": 1071,
     "adguard_allow": 1
   },
   "local_clash_only_rules": [],
   "deduplication": "identical rules and domain rules covered by existing suffixes; matching scope preserved",
   "output_sha256": {
-    "clash.yaml": "5443008b6ad492c285db7b37a0406c5ffa237b73b783442f2df45a7ad4b83fe1",
+    "clash.yaml": "aa3d2be5e61ec7b0d257c2e92f15dd6110fd59732c6590274fd1498e596d9b6f",
     "clash-allow.yaml": "e6f158937a6f5b0f3ec6f92eef49c619f5da1bb644b485def9e1139f869ac393",
-    "adguard.txt": "11cd0dc9b6ceaddd162d9573c9e8665f0c3bedb9ff061a9d512ae9d5a48ab5a7"
+    "adguard.txt": "e7795c90b96e038b723b940004e8102d4029e71caf6eaaa2447504fe55483b4e"
   }
 }
