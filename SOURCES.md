@@ -63,9 +63,9 @@ DOMAIN,ad-cdn.qingting.fm
 ## abclq Home DNS Adblock（自维护精选）
 
 - 项目：https://github.com/abclq/home-dns-adblock
-- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/1ec1b262793903a19eadc9399d6d6e6f554cc3fb/dist/adguard-dns.txt
+- 实际下载：https://raw.githubusercontent.com/abclq/home-dns-adblock/113f193c86b8971fcd580c18e346d797c6c5ffbf/dist/adguard-dns.txt
 - 原始快照：[sources/home-dns.txt](sources/home-dns.txt)
-- 上游提交：`1ec1b262793903a19eadc9399d6d6e6f554cc3fb`
+- 上游提交：`113f193c86b8971fcd580c18e346d797c6c5ffbf`
 - SHA-256：`8e81e96548a64fda891fd24061ebdf8595629a158e5a55dacb4700c4fc225a21`
 - Git Blob SHA-1：`2097672073d3ab067f51862fb6bf6b09294a2244`
 - 解析结果：拦截 75 条，放行 0 条。
@@ -124,10 +124,10 @@ DOMAIN-SUFFIX,aeventlog.beacon.qq.com
 - 实际下载：https://abp.oisd.nl/basic/
 - 原始快照：[sources/oisd-dns.txt](sources/oisd-dns.txt)
 - 上游提交：`未固定：离线输入或非 GitHub 来源`
-- SHA-256：`6d995c26a627301fff79826a40fd90a72f5fc4e72645200d523f66eee2b2b604`
-- Git Blob SHA-1：`d8f28a471d79322ac0b8c2fd363c6845caf1290b`
-- 解析结果：拦截 71263 条，放行 0 条。
-- 收录策略：reviewed；选入 0 条，未收录 71263 条；原生放行例外全部保留。
+- SHA-256：`ebd7be156e346839993a5f05f687dd555f20b4c8e39259a316444dcb2ccc3797`
+- Git Blob SHA-1：`532e1a5e0116a646eb4181dea8e73b7d07f1124b`
+- 解析结果：拦截 71297 条，放行 0 条。
+- 收录策略：reviewed；选入 0 条，未收录 71297 条；原生放行例外全部保留。
 - clash：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 - adguard：按来源顺序新增 0 条；与之前来源重复 0 条；最终保留 0 条；该来源独有 0 条。
 
