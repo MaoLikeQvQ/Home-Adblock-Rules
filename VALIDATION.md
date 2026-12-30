@@ -117,6 +117,10 @@ Allow scope changed
 
 Source set changed
 
+### volume-awa-clash
+
+Source change exceeds threshold
+
 ### source-config-home-dns
 
 Source configuration changed
@@ -127,7 +131,7 @@ Pattern can intersect protected suffixes; synthetic witnesses are not real app e
 
 - 目标：clash
 - 规则：`DOMAIN-KEYWORD,-ad.sm.cn`
-- 来源：awa-clash，sources/awa-clash.txt:1040
+- 来源：awa-clash，sources/awa-clash.txt:1051
 - gecko-service：`probe-ad.sm.cn.gecko.snssdk.com`（合成样例，不是实机请求）
 - risk-control：`probe-ad.sm.cn.is.snssdk.com`（合成样例，不是实机请求）
 - xiaomi-service：`probe-ad.sm.cn.tz.sec.xiaomi.com`（合成样例，不是实机请求）
@@ -138,7 +142,7 @@ Pattern can intersect protected suffixes; synthetic witnesses are not real app e
 
 - 目标：clash
 - 规则：`DOMAIN-KEYWORD,-ad.video.yximgs.com`
-- 来源：awa-clash，sources/awa-clash.txt:1041
+- 来源：awa-clash，sources/awa-clash.txt:1052
 - gecko-service：`probe-ad.video.yximgs.com.gecko.snssdk.com`（合成样例，不是实机请求）
 - risk-control：`probe-ad.video.yximgs.com.is.snssdk.com`（合成样例，不是实机请求）
 - xiaomi-service：`probe-ad.video.yximgs.com.tz.sec.xiaomi.com`（合成样例，不是实机请求）
@@ -149,7 +153,7 @@ Pattern can intersect protected suffixes; synthetic witnesses are not real app e
 
 - 目标：clash
 - 规则：`DOMAIN-KEYWORD,-ad.wtzw.com`
-- 来源：awa-clash，sources/awa-clash.txt:1042
+- 来源：awa-clash，sources/awa-clash.txt:1053
 - gecko-service：`probe-ad.wtzw.com.gecko.snssdk.com`（合成样例，不是实机请求）
 - risk-control：`probe-ad.wtzw.com.is.snssdk.com`（合成样例，不是实机请求）
 - xiaomi-service：`probe-ad.wtzw.com.tz.sec.xiaomi.com`（合成样例，不是实机请求）
@@ -160,7 +164,7 @@ Pattern can intersect protected suffixes; synthetic witnesses are not real app e
 
 - 目标：clash
 - 规则：`DOMAIN-KEYWORD,-be-pack-sign.pglstatp-toutiao.com`
-- 来源：awa-clash，sources/awa-clash.txt:1043
+- 来源：awa-clash，sources/awa-clash.txt:1054
 - gecko-service：`probe-be-pack-sign.pglstatp-toutiao.com.gecko.snssdk.com`（合成样例，不是实机请求）
 - risk-control：`probe-be-pack-sign.pglstatp-toutiao.com.is.snssdk.com`（合成样例，不是实机请求）
 - xiaomi-service：`probe-be-pack-sign.pglstatp-toutiao.com.tz.sec.xiaomi.com`（合成样例，不是实机请求）
@@ -288,7 +292,7 @@ Pattern can intersect protected suffixes; synthetic witnesses are not real app e
 
 - 目标：adguard
 - 规则：`*-ad.sm.cn*`
-- 来源：awa-dns，sources/awa-dns.txt:1026
+- 来源：awa-dns，sources/awa-dns.txt:1037
 - gecko-service：`probe-ad.sm.cn.gecko.snssdk.com`（合成样例，不是实机请求）
 - risk-control：`probe-ad.sm.cn.is.snssdk.com`（合成样例，不是实机请求）
 - xiaomi-service：`probe-ad.sm.cn.tz.sec.xiaomi.com`（合成样例，不是实机请求）
@@ -299,7 +303,7 @@ Pattern can intersect protected suffixes; synthetic witnesses are not real app e
 
 - 目标：adguard
 - 规则：`*-ad.video.yximgs.com*`
-- 来源：awa-dns，sources/awa-dns.txt:1027
+- 来源：awa-dns，sources/awa-dns.txt:1038
 - gecko-service：`probe-ad.video.yximgs.com.gecko.snssdk.com`（合成样例，不是实机请求）
 - risk-control：`probe-ad.video.yximgs.com.is.snssdk.com`（合成样例，不是实机请求）
 - xiaomi-service：`probe-ad.video.yximgs.com.tz.sec.xiaomi.com`（合成样例，不是实机请求）
@@ -310,7 +314,7 @@ Pattern can intersect protected suffixes; synthetic witnesses are not real app e
 
 - 目标：adguard
 - 规则：`*-ad.wtzw.com*`
-- 来源：awa-dns，sources/awa-dns.txt:1028
+- 来源：awa-dns，sources/awa-dns.txt:1039
 - gecko-service：`probe-ad.wtzw.com.gecko.snssdk.com`（合成样例，不是实机请求）
 - risk-control：`probe-ad.wtzw.com.is.snssdk.com`（合成样例，不是实机请求）
 - xiaomi-service：`probe-ad.wtzw.com.tz.sec.xiaomi.com`（合成样例，不是实机请求）
@@ -321,7 +325,7 @@ Pattern can intersect protected suffixes; synthetic witnesses are not real app e
 
 - 目标：adguard
 - 规则：`*-be-pack-sign.pglstatp-toutiao.com*`
-- 来源：awa-dns，sources/awa-dns.txt:1029
+- 来源：awa-dns，sources/awa-dns.txt:1040
 - gecko-service：`probe-be-pack-sign.pglstatp-toutiao.com.gecko.snssdk.com`（合成样例，不是实机请求）
 - risk-control：`probe-be-pack-sign.pglstatp-toutiao.com.is.snssdk.com`（合成样例，不是实机请求）
 - xiaomi-service：`probe-be-pack-sign.pglstatp-toutiao.com.tz.sec.xiaomi.com`（合成样例，不是实机请求）

@@ -812,8 +812,8 @@
   },
   "validation_config_sha256": "49bf8d0bb92958f50f14de9b8439106bb5a68bb6c6c66731df904e0daa5842f3",
   "output_sha256": {
-    "clash.yaml": "aa3d2be5e61ec7b0d257c2e92f15dd6110fd59732c6590274fd1498e596d9b6f",
+    "clash.yaml": "a95740cba591c2fe3ba4e22e0f272cae26dc1c9d6bdd8f9ab73d06254655dbc3",
     "clash-allow.yaml": "e6f158937a6f5b0f3ec6f92eef49c619f5da1bb644b485def9e1139f869ac393",
-    "adguard.txt": "e7795c90b96e038b723b940004e8102d4029e71caf6eaaa2447504fe55483b4e"
+    "adguard.txt": "e7cb0b26bac52903f7a8e76f2e82ed1363144cf0115e15f244fd5320dea5f146"
   }
 }
